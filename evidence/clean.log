@@ -1,0 +1,202 @@
+SLURM 9545702 114 x1001c2s7b1n0 Mon Dec 21 07:10:00 UTC 2026
+Digest inventory matches evidence/sources.sha256 39
+Schedule passed. Singular noncommuting increments, delay, total and round controls.
+Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
+Overlap passed. 29514 signed second choices and 135 exact exponential moments.
+Unsigned replacement rejected. Matched tilt and pair estimate tested at both endpoints.
+Exact diagnostics passed.
+BEGIN LEAN
+Pinned mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Pinned plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+Pinned LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+Pinned importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+Pinned proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+Pinned aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Pinned Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+Pinned batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Pinned Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Verified nine dependency HEADs.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Direction.lean
+'Access.Design.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Residual.lean
+'Access.Design.Selection.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.inner_spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.rem_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Select.lean
+'Access.Design.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Construct.lean
+'Access.Design.Selection.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.Selection.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defect.lean
+'Access.Design.stack_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Augment.lean
+'Access.Design.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Realize.lean
+'Access.Design.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Predict.lean
+'Access.Design.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seed.lean
+'Access.Design.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.predictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Average.lean
+'Access.Tree.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transcript.lean
+'Access.Product.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Product.Charges.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Product.Charges.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Product.Charges.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Product.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Product.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rotation.lean
+'Access.Rotation.equal_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Powers.lean
+'Access.Rotation.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hermitian.lean
+'Access.Rotation.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.test_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tests.lean
+'Access.Rotation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Rotation.finite_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Node.lean
+'Access.Tree.minkowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathSum.lean
+'Access.Tree.path_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.path_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeFrame.lean
+'Access.Tree.from_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Child.lean
+'Access.Tree.centered_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.common_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branch.lean
+'Access.Tree.draw_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fresh.lean
+'Access.Tree.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Tree.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pair.lean
+'Access.Sparse.small_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.single_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.log_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.saving_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.yterm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support.lean
+'Access.Sparse.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.inclusion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Expand.lean
+'Access.Sparse.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signs.lean
+'Access.Sparse.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniform.lean
+'Access.Sparse.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.positive_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Overlap.lean
+'Access.Sparse.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compensate.lean
+'Access.Sparse.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.compensate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Second.lean
+'Access.Sparse.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Sparse.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN ROUTES
+Access.Design.predictable reaches 54 project constants including itself
+    Access.Design.predictable -> Access.Design.seed
+    Access.Design.predictable -> Access.Design.conditional
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.defect
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.unchanged
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.decomposition
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.decomposition -> Access.Design.Selection.exhaust
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.decomposition -> Access.Design.construct -> Access.Design.Selection.next -> Access.Design.Selection.cover
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.decomposition -> Access.Design.construct -> Access.Design.Selection.next -> Access.Design.represent
+    Access.Design.predictable -> Access.Design.conditional -> Access.Design.realize -> Access.Design.decomposition -> Access.Design.construct -> Access.Design.Selection.next -> Access.Design.spare
+    NO ROUTE to Access.Product.grouped
+Access.Product.grouped reaches 11 project constants including itself
+    Access.Product.grouped -> Access.Product.actual
+    Access.Product.grouped -> Access.Product.Charges.total
+    Access.Product.grouped -> Access.Product.Charges.delay
+    Access.Product.grouped -> Access.Product.Charges.total -> Access.Product.Charges.after -> Access.Product.energy_sum
+Access.Rotation.finite_tests reaches 18 project constants including itself
+    Access.Rotation.finite_tests -> Access.Rotation.witness -> Access.Rotation.interval
+    Access.Rotation.finite_tests -> Access.Rotation.witness -> Access.Rotation.interval -> Access.Rotation.detect
+    Access.Rotation.finite_tests -> Access.Rotation.witness -> Access.Rotation.interval -> Access.Rotation.detect -> Access.Rotation.powers
+    Access.Rotation.finite_tests -> Access.Rotation.test_continuous
+Access.Rotation.interpolation reaches 11 project constants including itself
+    Access.Rotation.interpolation -> Access.Rotation.sign
+    Access.Rotation.interpolation -> Access.Rotation.equal_gram
+    Access.Rotation.interpolation -> Access.Rotation.sign -> Access.Rotation.charge
+    NO ROUTE to Access.Rotation.finite_tests
+Access.Tree.from_rotation reaches 31 project constants including itself
+    Access.Tree.from_rotation -> Access.Tree.node
+    Access.Tree.from_rotation -> Access.Tree.node -> Access.Tree.variance_le -> Access.Tree.variance
+    Access.Tree.from_rotation -> Access.Tree.node -> Access.Tree.minkowski
+    Access.Tree.from_rotation -> Access.Tree.supported
+    Access.Tree.from_rotation -> Access.Tree.budget
+    Access.Tree.from_rotation -> Access.Tree.node -> Access.Tree.suffix
+    NO ROUTE to Access.Rotation.interpolation
+Access.Tree.fresh reaches 18 project constants including itself
+    Access.Tree.fresh -> Access.Tree.factor
+    Access.Tree.fresh -> Access.Tree.factor -> Access.Tree.vanishing
+    Access.Tree.fresh -> Access.Tree.factor -> Access.Tree.vanishing -> Access.Tree.draw_estimate
+    Access.Tree.fresh -> Access.Tree.factor -> Access.Tree.vanishing -> Access.Tree.draw_estimate -> Access.Tree.common_test
+    Access.Tree.fresh -> Access.Tree.factor -> Access.Tree.vanishing -> Access.Tree.draw_estimate -> Access.Tree.common_test -> Access.Tree.centered_test
+    NO ROUTE to Access.Tree.from_rotation
+Access.Sparse.second reaches 45 project constants including itself
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.offset -> Access.Sparse.saving -> Access.Sparse.saving_identity
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.offset -> Access.Sparse.saving -> Access.Sparse.yterm_bound
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.offset -> Access.Sparse.saving
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.mgf -> Access.Sparse.generating -> Access.Sparse.inclusion -> Access.Sparse.inclusion_ratio -> Access.Sparse.ratio
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.mgf -> Access.Sparse.generating -> Access.Sparse.inclusion
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.mgf -> Access.Sparse.generating
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.mgf -> Access.Sparse.coins
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.mgf
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.uniform -> Access.Sparse.shrink -> Access.Sparse.positive_series
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap -> Access.Sparse.uniform
+    Access.Sparse.second -> Access.Sparse.compensate -> Access.Sparse.overlap
+    Access.Sparse.second -> Access.Sparse.compensate
+    Access.Sparse.second -> Access.Sparse.cover -> Access.Sparse.discrete
+    Access.Sparse.second -> Access.Sparse.cover
+    NO ROUTE to Access.Tree.from_rotation
+    NO ROUTE to Access.Design.predictable
+Proof dependency routes passed.
+END ROUTES
+PASS 29 modules and 86 named standard-only reports.
+END LEAN
+PASS 29 modules and 86 named standard-only reports.
+Rejected forbidden dependency, renamed, missing and duplicated reports.
+Digest inventory matches evidence/sources.sha256 39
+Fresh Lean and exact checks passed.

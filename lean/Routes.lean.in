@@ -1,0 +1,72 @@
+import Seed
+import Transcript
+import Tests
+import TreeFrame
+import Fresh
+import Second
+import Lean
+/-! Supplementary dependency diagnostic. Traverse references in declaration
+bodies inside the Access namespace, including opaque theorem proofs.
+Type signatures alone are not traversed as separate dependencies. -/
+open Lean
+namespace Routes
+
+def localName (n : Name) : Bool :=
+  (`Access).isPrefixOf n ||
+    (n.toString.startsWith "_private." && n.toString.contains "Access.")
+
+partial def routes (env : Environment) (root : Name) :
+    Std.HashMap Name (List Name) := Id.run do
+  let mut table := (∅ : Std.HashMap Name (List Name)).insert root [root]
+  let mut queue := #[root]
+  let mut i := 0
+  while h : i < queue.size do
+    let cur := queue[i]
+    i := i + 1
+    let some info := env.find? cur | continue
+    let some e := info.value? true | continue
+    for child in e.getUsedConstants do
+      if localName child && !table.contains child then
+        table := table.insert child (child :: table.getD cur [])
+        queue := queue.push child
+  return table
+
+def tests : List (Name × List Name × List Name) :=
+  [(`Access.Design.predictable,
+    [`Access.Design.seed,`Access.Design.conditional,`Access.Design.realize,
+     `Access.Design.defect,`Access.Design.unchanged,`Access.Design.decomposition,
+     `Access.Design.Selection.exhaust,`Access.Design.Selection.cover,
+     `Access.Design.represent,`Access.Design.spare], [`Access.Product.grouped]),
+   (`Access.Product.grouped, [`Access.Product.actual,`Access.Product.Charges.total,
+      `Access.Product.Charges.delay,`Access.Product.energy_sum],[]),
+   (`Access.Rotation.finite_tests, [`Access.Rotation.interval,`Access.Rotation.detect,
+      `Access.Rotation.powers,`Access.Rotation.test_continuous],[]),
+   (`Access.Rotation.interpolation, [`Access.Rotation.sign,`Access.Rotation.equal_gram,
+      `Access.Rotation.charge], [`Access.Rotation.finite_tests]),
+   (`Access.Tree.from_rotation, [`Access.Tree.node,`Access.Tree.variance,
+      `Access.Tree.minkowski,`Access.Tree.supported,`Access.Tree.budget,`Access.Tree.suffix],
+      [`Access.Rotation.interpolation]),
+   (`Access.Tree.fresh, [`Access.Tree.factor,`Access.Tree.vanishing,`Access.Tree.draw_estimate,
+      `Access.Tree.common_test,`Access.Tree.centered_test], [`Access.Tree.from_rotation]),
+   (`Access.Sparse.second, [`Access.Sparse.saving_identity,`Access.Sparse.yterm_bound,
+      `Access.Sparse.saving,`Access.Sparse.ratio,`Access.Sparse.inclusion,
+      `Access.Sparse.generating,`Access.Sparse.coins,`Access.Sparse.mgf,
+      `Access.Sparse.positive_series,`Access.Sparse.uniform,`Access.Sparse.overlap,
+      `Access.Sparse.compensate,`Access.Sparse.discrete,`Access.Sparse.cover],
+      [`Access.Tree.from_rotation,`Access.Design.predictable])]
+
+set_option maxHeartbeats 2000000 in
+run_cmd do
+  let env ← getEnv
+  for (root,yes,no) in tests do
+    unless env.contains root do throwError "Unknown root {root}"
+    let t := routes env root
+    logInfo m!"{root} reaches {t.size} project constants including itself"
+    for n in yes ++ no do
+      unless env.contains n do throwError "Unknown declaration {n}"
+      unless t.contains n == yes.contains n do throwError "Dependency mismatch {root} -> {n}"
+      match t[n]? with
+      | some path => logInfo m!"    {String.intercalate " -> " (path.reverse.map fun x => x.toString)}"
+      | none => logInfo m!"    NO ROUTE to {n}"
+  logInfo "Proof dependency routes passed."
+end Routes
