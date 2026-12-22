@@ -73,8 +73,11 @@ theorem smooth {η : ℝ} (hη : 0 < η) : ∃ G : ℕ → Datum ((m + 1) * w) �
       ∀ k, Ψ k = (F.memLp_seen hS k).toLp _ := ⟨_, fun _ => rfl⟩
   have b1 : ∀ k, F.ψ k = 0 → Ψ k = 0 := by
     intro k h
-    rw [hΨ, MemLp.toLp_eq_zero]
-    exact Eventually.of_forall fun x => by rw [seen, h]; rfl
+    rw [hΨ]
+    refine Lp.ext ((F.memLp_seen hS k).coeFn_toLp.trans ?_)
+    filter_upwards [Lp.coeFn_zero ℝ 2 (datum ((m + 1) * w))] with x e1
+    rw [e1, seen, h]
+    rfl
   have b2 : ∀ k, F.ψ k ≠ 0 → ‖Ψ k‖ = 1 := by
     intro k h
     have h1 := (F.unit k).resolve_left h
