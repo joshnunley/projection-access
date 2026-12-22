@@ -121,11 +121,11 @@ lemma measurable_past (j : ℕ) : Measurable[before r J j] (past j : Input r J �
   exact (by fun_prop : Measurable fun q : unitInterval × ({i : Fin J // i.1 < j} → Fin r → ℝ) =>
     ∑ i, q.2 i).comp (comap_measurable _)
 
-/-- On an event known before step `j`, the mean square of the remaining sum factorizes. -/
-lemma rest_sq (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) (a : Fin r → ℝ) {T : Set (Input r J)}
-    (hT : MeasurableSet[before r J j] T) :
-    ∫ x in T, (a ⬝ᵥ rest j x) ^ 2 ∂(inputs J S) =
-      (inputs J S).real T * (a ⬝ᵥ (1 - S j) *ᵥ a) := by
+/-- On an event known before step `j`, means of functions of the remaining sum factorize. -/
+lemma rest_factor (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) {f : (Fin r → ℝ) → ℝ}
+    (hf : Measurable f) {T : Set (Input r J)} (hT : MeasurableSet[before r J j] T) :
+    ∫ x in T, f (rest j x) ∂(inputs J S) =
+      (inputs J S).real T * ∫ y, f y ∂(gauss (1 - S j)) := by
   obtain ⟨B, hB, rfl⟩ := hT
   set F := fun p : Input r J => (p.1, fun i : {i : Fin J // i.1 < j} => p.2 i) with hF
   set G := fun p : Input r J => fun i : {i : Fin J // ¬i.1 < j} => p.2 i with hG
@@ -133,8 +133,8 @@ lemma rest_sq (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) (a : Fin r → ℝ) {
   have mG : Measurable G := by fun_prop
   have h1 := indep_later S j (J := J)
   have m1 : Measurable (B.indicator fun _ => (1 : ℝ)) := measurable_const.indicator hB
-  have m2 : Measurable fun y : {i : Fin J // ¬i.1 < j} → Fin r → ℝ => (a ⬝ᵥ ∑ i, y i) ^ 2 := by
-    unfold dotProduct; fun_prop
+  have m2 : Measurable fun y : {i : Fin J // ¬i.1 < j} → Fin r → ℝ => f (∑ i, y i) :=
+    hf.comp (by fun_prop)
   have h3 := (h1.comp m1 m2).integral_fun_mul_eq_mul_integral (m1.comp mF).aestronglyMeasurable
     (m2.comp mG).aestronglyMeasurable
   have e : ∀ x : Input r J, rest j x = ∑ i, G x i := by
@@ -143,11 +143,9 @@ lemma rest_sq (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) (a : Fin r → ℝ) {
     rw [← Finset.sum_filter, ← Finset.sum_subtype_eq_sum_filter]
     refine Finset.sum_congr ?_ fun _ _ => rfl
     ext i; simp
-  have h4 : ∫ x, (a ⬝ᵥ rest j x) ^ 2 ∂(inputs J S) = a ⬝ᵥ (1 - S j) *ᵥ a := by
-    rw [← gauss_sq (hS.le_one hj), ← rest_law hS hj, integral_map
-      (measurable_partialSum _).aemeasurable
-      (by unfold dotProduct; fun_prop : Measurable fun x : Fin r → ℝ =>
-        (a ⬝ᵥ x) ^ 2).aestronglyMeasurable]
+  have h4 : ∫ x, f (rest j x) ∂(inputs J S) = ∫ y, f y ∂(gauss (1 - S j)) := by
+    rw [← rest_law hS hj, integral_map (measurable_partialSum _).aemeasurable
+      hf.aestronglyMeasurable]
   rw [← h4, ← integral_indicator (mF hB)]
   have h5 : ∫ x, (B.indicator (fun _ => (1 : ℝ)) ∘ F) x ∂(inputs J S) =
       (inputs J S).real (F ⁻¹' B) := by
@@ -157,11 +155,18 @@ lemma rest_sq (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) (a : Fin r → ℝ) {
   simp_rw [e]
   refine Eq.trans ?_ h3
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  change (F ⁻¹' B).indicator (fun x => (a ⬝ᵥ ∑ i, G x i) ^ 2) x =
-    B.indicator (fun _ => (1 : ℝ)) (F x) * (a ⬝ᵥ ∑ i, G x i) ^ 2
+  change (F ⁻¹' B).indicator (fun x => f (∑ i, G x i)) x =
+    B.indicator (fun _ => (1 : ℝ)) (F x) * f (∑ i, G x i)
   by_cases h : F x ∈ B
   · rw [Set.indicator_of_mem h, one_mul, Set.indicator_of_mem (show x ∈ F ⁻¹' B from h)]
   · rw [Set.indicator_of_notMem h, zero_mul, Set.indicator_of_notMem (show x ∉ F ⁻¹' B from h)]
+
+lemma rest_sq (hS : Schedule J S) {j : ℕ} (hj : j ≤ J) (a : Fin r → ℝ) {T : Set (Input r J)}
+    (hT : MeasurableSet[before r J j] T) :
+    ∫ x in T, (a ⬝ᵥ rest j x) ^ 2 ∂(inputs J S) =
+      (inputs J S).real T * (a ⬝ᵥ (1 - S j) *ᵥ a) := by
+  rw [← gauss_sq (hS.le_one hj)]
+  exact rest_factor hS hj (f := fun y => (a ⬝ᵥ y) ^ 2) (by unfold dotProduct; fun_prop) hT
 
 end Access
 
