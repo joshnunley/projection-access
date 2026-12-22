@@ -1,6 +1,6 @@
 # Proof map
 
-Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 306 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 330 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
 
 ## Matrix products
 
@@ -50,9 +50,20 @@ The row functions in Lean are bounded and continuous. The paper takes them Lipsc
 
 Lean takes a different route from the paper in two places. For Lemma 5 it averages the frame over fresh noise and uses the Maurey and Pisier inequality, where the paper truncates a Hermite expansion and uses hypercontractivity. It also picks the coordinates of the tree at finite dimension, by an energy increment, without passing to weak limits. For Lemma 6 it moves the Gaussian field in many small steps over a finite net of states, where the paper uses a continuous interpolation, and it derives the positivity of overlaps directly from Gaussian integration by parts.
 
+## Scalar measurements
+
+`scalar_confined` and `scalar_attained` in [Scalar](lean/Scalar.lean) are the two directions of Theorem 1 for adaptive scalar linear measurements, and `scalar_upper` is the exponential bound. A procedure is a `Multi.Survey` of [Survey](lean/Survey.lean). Question $j$ is a matrix chosen from the seed and the earlier answers, the answer is exact, and the frame is returned after $k$ questions. Choices are arbitrary measurable functions.
+
+| Step | Modules |
+|---|---|
+| Few scalar questions are replaced by few matrix products on a coupled matrix (the role of Theorem 10 of Zhang and Sun) | [Stretch](lean/Stretch.lean), [Tensor](lean/Tensor.lean), [Grow](lean/Grow.lean), [Pick](lean/Pick.lean), [Adaptive](lean/Adaptive.lean), [State](lean/State.lean), [Inv](lean/Inv.lean), [Moves](lean/Moves.lean), [Chain](lean/Chain.lean), [Walk](lean/Walk.lean), [Rounding](lean/Rounding.lean), [Opnorm](lean/Opnorm.lean), [Cover](lean/Cover.lean), [Coupled](lean/Coupled.lean), [Protocol](lean/Protocol.lean), [Simulation](lean/Simulation.lean), [Questions](lean/Questions.lean) |
+| The bound for matrix products applies to the coupled matrix, and the rows move by little | [Scalar](lean/Scalar.lean) |
+
+`Simulate.questions_by_products` is [Zhang and Sun](https://arxiv.org/abs/2612.24697)'s Theorem 10 without explicit rates, by a different proof. It and the modules it needs are copied from the multiclass margins companion at commit 1a3e89b, with `Couple` renamed to `Coupled` and two definitions restated in [Stretch](lean/Stretch.lean). For attainment, a fixed number of rounds of products with $r$ columns is a list of $O(n+d)$ scalar questions.
+
 ## Sparse extremes
 
-Theorem 3 is proved from the definitions, apart from the sample upper bounds for stable procedures and for scalar measurements, which need the corresponding parts of Theorem 1. The statements to read are `restricted_score`, `products_score_upper` and `products_score_lower` in [Loss](lean/Loss.lean) and `explicit_fit`, `free_score`, `sample_score` and `region_strict` in [Strict](lean/Strict.lean).
+Theorem 3 is proved from the definitions, apart from the sample lower bound for stable procedures, which needs the Lipschitz bound. The statements to read are `restricted_score`, `products_score_upper` and `products_score_lower` in [Loss](lean/Loss.lean), `stable_score_upper`, `scalar_score_upper` and `scalar_score_lower` in [Sampling](lean/Sampling.lean) and `explicit_fit`, `free_score`, `sample_score` and `region_strict` in [Strict](lean/Strict.lean).
 
 **Definitions.** [Score](lean/Score.lean) defines $F_p$ as a supremum over weights in $[0,1]$ with mean $p$, which splits ties. `gain p` is $\sqrt{H_p}$. [Fits](lean/Fits.lean) defines `free r n d`, the region $\mathcal U_r(u)$ along given dimensions. `threeNormal r p a` in [Witness](lean/Witness.lean) is a standard Gaussian vector in dimension $r+1$ whose first coordinate is shifted by $\pm a/\sqrt p$ with probability $p/2$ each.
 
@@ -96,7 +107,7 @@ The modules listed under attainment supply the square roots, the row indexing, t
 
 In [Transcript.lean](lean/Transcript.lean), fix a unit vector $x$. The Lean variable `L i` is $L_i x$ in (7), padded with zero coordinates to a common width. The contraction `U i` selects the leading transpose coordinates, or is zero for the first block. The isometries `D i` are the left blocks $B_{i-1}$ for $i>1$. For the zero first block one can adjoin a separate orthogonal summand and embed there. Thus `h i` is $H_i x/\sqrt n$ in the original summand and the summed squared coefficients are one. The two finite sets are the prefix just before and through the group. For a singleton set `known = true`, since its shift is available before its Gaussian draw. Otherwise the group weight is at most the trace mesh. The conclusion includes both the delayed bound and the sharper total $1-\|L_1x\|^2$. Only the latter needs the zero first block.
 
-The modules listed under confinement prove the probabilistic part of this section for products. The reduction from scalar measurements by Zhang and Sun's Theorem 10 is written.
+The modules listed under confinement prove the probabilistic part of this section for products, and those under scalar measurements reduce to it.
 
 For the common rotation, [Powers](lean/Powers.lean) detects nonreal values by a negative real part of some positive power. [Hermitian](lean/Hermitian.lean) applies this to $(x+iy)^*B(x+iy)$, deriving symmetry, positivity and the upper bound $B\preceq K$ from all tests and the two Grams. [Tests](lean/Tests.lean) extracts a finite family with a strictly positive margin for each test on its open set. The input is any compact set of compatible cross Grams disjoint from the desired interval. The paper gives compactness via the two-state block Gram and normalizes the detecting tests. Lean obtains the positivity of overlaps in its own way, in the modules listed under noise-stable procedures.
 
@@ -122,4 +133,4 @@ Fix the first signed support $S$ of size $k>0$ in $U$ of size $n$. Set $q=k/n$, 
 
 ## Further boundaries
 
-The reduction from scalar to matrix measurements in §4.3, the Lipschitz bound and operation count in §3 (and with them the attainment by a stable procedure), the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.
+The Lipschitz bound and operation count in §3 (and with them the attainment by a stable procedure), the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.

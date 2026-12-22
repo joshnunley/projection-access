@@ -7,6 +7,7 @@ import Second
 import Theorems
 import Strict
 import Seedwise
+import Sampling
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the Access namespace, including opaque theorem proofs.
@@ -15,7 +16,7 @@ open Lean
 namespace Routes
 
 def localName (n : Name) : Bool :=
-  (`Access).isPrefixOf n ||
+  (`Access).isPrefixOf n || (`Multi).isPrefixOf n || (`Simulate).isPrefixOf n ||
     (n.toString.startsWith "_private." && n.toString.contains "Access.")
 
 partial def routes (env : Environment) (root : Name) :
@@ -82,7 +83,10 @@ def tests : List (Name × List Name × List Name) :=
       `Access.explicit_fit], [`Access.Rotation.interpolation]),
    (`Access.stable_confined, [`Access.Summit.stable_core,`Access.Steady.finish,
       `Access.cells_near_two,`Access.Grove.stable_tree,`Access.Hull.common_rotation],
-      [`Access.Rotation.interpolation,`Access.products_upper])]
+      [`Access.Rotation.interpolation,`Access.products_upper]),
+   (`Access.scalar_confined, [`Access.scalar_upper,`Access.products_upper,
+      `Multi.survey_by_products,`Simulate.questions_by_products],
+      [`Access.Rotation.interpolation,`Access.Summit.stable_core])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do
