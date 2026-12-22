@@ -123,3 +123,4 @@ Common.lean
 Absorb.lean
 Alignment.lean
 Twin.lean
+Canopy.lean
