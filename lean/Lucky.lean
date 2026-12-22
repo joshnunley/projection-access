@@ -14,25 +14,25 @@ open Exposure
 variable {κ : Type*} [Fintype κ] {n r : ℕ}
 
 /-- A vector scaled to unit length. -/
-noncomputable def nrm (c : κ → ℝ) : κ → ℝ := (√(c ⬝ᵥ c))⁻¹ • c
+noncomputable def unitize (c : κ → ℝ) : κ → ℝ := (√(c ⬝ᵥ c))⁻¹ • c
 
-lemma nrm_unit {c : κ → ℝ} (h : 0 < c ⬝ᵥ c) : nrm c ⬝ᵥ nrm c = 1 := by
-  rw [nrm, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← mul_inv,
+lemma unitize_unit {c : κ → ℝ} (h : 0 < c ⬝ᵥ c) : unitize c ⬝ᵥ unitize c = 1 := by
+  rw [unitize, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← mul_inv,
     Real.mul_self_sqrt h.le, inv_mul_cancel₀ h.ne']
 
-lemma dot_nrm {c : κ → ℝ} (h : 0 < c ⬝ᵥ c) : c ⬝ᵥ nrm c = √(c ⬝ᵥ c) := by
-  rw [nrm, dotProduct_smul, smul_eq_mul]
+lemma dot_unitize {c : κ → ℝ} (h : 0 < c ⬝ᵥ c) : c ⬝ᵥ unitize c = √(c ⬝ᵥ c) := by
+  rw [unitize, dotProduct_smul, smul_eq_mul]
   have h1 := (Real.sqrt_pos.2 h).ne'
   nth_rw 2 [← Real.mul_self_sqrt h.le]
   field_simp
 
-@[fun_prop] lemma measurable_nrm : Measurable (nrm : (κ → ℝ) → κ → ℝ) := by
-  unfold nrm dotProduct; fun_prop
+@[fun_prop] lemma measurable_unitize : Measurable (unitize : (κ → ℝ) → κ → ℝ) := by
+  unfold unitize dotProduct; fun_prop
 
 /-- The fitted rows: the scalar fit in the direction of a combination of rows, followed by
 untouched columns. -/
 noncomputable def fitRows (w : Fin n → ℝ) (X : Fin n → κ → ℝ) (H : Fin n → Fin r → ℝ) :
-    Fin n → Fin (r + 1) → ℝ := fun i => vecCons (X i ⬝ᵥ nrm (comb w X)) (H i)
+    Fin n → Fin (r + 1) → ℝ := fun i => vecCons (X i ⬝ᵥ unitize (comb w X)) (H i)
 
 /-- A Gaussian array whose first column has prescribed component `l` along `w`. -/
 noncomputable def push (w : Fin n → ℝ) (l : ℝ) (G : Fin n → Fin (r + 1) → ℝ) :
@@ -74,18 +74,18 @@ lemma comb_resample {w : Fin n → ℝ} (hw : w ⬝ᵥ w = 1) (z : κ → ℝ) (
 lemma fit_resample {w : Fin n → ℝ} (hw : w ⬝ᵥ w = 1) {z : κ → ℝ} (hz : 0 < z ⬝ᵥ z)
     (X : Fin n → κ → ℝ) (H : Fin n → Fin r → ℝ) :
     fitRows w (fun i => X i - w i • comb w X + w i • z) H =
-      push w √(z ⬝ᵥ z) (fun i => vecCons (X i ⬝ᵥ nrm z) (H i)) := by
+      push w √(z ⬝ᵥ z) (fun i => vecCons (X i ⬝ᵥ unitize z) (H i)) := by
   funext i
   unfold fitRows push
   rw [comb_resample hw]
-  have h1 : comb w X ⬝ᵥ nrm z = ∑ j, w j * (X j ⬝ᵥ nrm z) := by
+  have h1 : comb w X ⬝ᵥ unitize z = ∑ j, w j * (X j ⬝ᵥ unitize z) := by
     unfold comb
     rw [sum_dotProduct]
     exact Finset.sum_congr rfl fun j _ => by rw [smul_dotProduct, smul_eq_mul]
   funext j
   refine Fin.cases ?_ (fun j => ?_) j
   · simp only [cons_val_zero, Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one]
-    rw [add_dotProduct, sub_dotProduct, smul_dotProduct, smul_dotProduct, dot_nrm hz, h1,
+    rw [add_dotProduct, sub_dotProduct, smul_dotProduct, smul_dotProduct, dot_unitize hz, h1,
       smul_eq_mul, smul_eq_mul]
     ring
   · simp only [cons_val_succ, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -177,11 +177,11 @@ theorem lucky {w : Fin n → ℝ} (hn : 0 < n) (hw : w ⬝ᵥ w = 1) {L U : ℝ}
     refine (h √(z ⬝ᵥ z) (Real.sqrt_nonneg _) (by rw [hs]; exact hz.1)
       (by rw [hs]; exact hz.2)).trans ?_
     have mc : Measurable fun (x : (Fin n → κ → ℝ) × (Fin n → Fin r → ℝ)) i =>
-        (vecCons (x.1 i ⬝ᵥ nrm z) (x.2 i) : Fin (r + 1) → ℝ) :=
+        (vecCons (x.1 i ⬝ᵥ unitize z) (x.2 i) : Fin (r + 1) → ℝ) :=
       measurable_pi_iff.2 fun i => measurable_cons (by unfold dotProduct; fun_prop) (by fun_prop)
     have h3 := Measure.map_apply (μ := (gm (Fin n) κ).prod (gm (Fin n) (Fin r))) mc
       (measurable_push w √(z ⬝ᵥ z) mr)
-    rw [cons_law (r := r) (nrm_unit hz0)] at h3
+    rw [cons_law (r := r) (unitize_unit hz0)] at h3
     refine (le_of_eq h3).trans ?_
     · refine measure_mono fun x hx => ?_
       refine ⟨?_, ?_⟩
