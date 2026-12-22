@@ -1,6 +1,6 @@
 # Proof map
 
-Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 176 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 208 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
 
 ## Matrix products
 
@@ -35,6 +35,24 @@ The Lean proof exposes one direction at a time, where the paper reveals blocks a
 
 The row functions in Lean are bounded and continuous. The paper takes them Lipschitz in order to bound the sensitivity of the algorithm, which is not formalized. The operation count is not formalized either.
 
+## Sparse extremes
+
+Theorem 3 is proved from the definitions, apart from the sample upper bounds for stable procedures and for scalar measurements, which need the corresponding parts of Theorem 1. The statements to read are `restricted_score`, `products_score_upper` and `products_score_lower` in [Loss](lean/Loss.lean) and `explicit_fit`, `free_score`, `sample_score` and `region_strict` in [Strict](lean/Strict.lean).
+
+**Definitions.** [Score](lean/Score.lean) defines $F_p$ as a supremum over weights in $[0,1]$ with mean $p$, which splits ties. `gain p` is $\sqrt{H_p}$. [Fits](lean/Fits.lean) defines `free r n d`, the region $\mathcal U_r(u)$ along given dimensions. `threeNormal r p a` in [Witness](lean/Witness.lean) is a standard Gaussian vector in dimension $r+1$ whose first coordinate is shifted by $\pm a/\sqrt p$ with probability $p/2$ each.
+
+| Step of Section 9 | Modules |
+|---|---|
+| $F_p$ is 1-Lipschitz in $W_2$ | [Score](lean/Score.lean) |
+| How early the exceptional points must be known (§9.1), directly on the finite schedule in place of Brownian motion | [Partial](lean/Partial.lean), [Peak](lean/Peak.lean), [Timing](lean/Timing.lean), [Hitting](lean/Hitting.lean), [Ceiling](lean/Ceiling.lean) |
+| The matching restricted displacement | [Quantile](lean/Quantile.lean), [Floor](lean/Floor.lean) |
+| Limit for the restricted region and samples of product procedures | [Loss](lean/Loss.lean) |
+| Unrestricted upper bound by a union bound over signed supports | [Joint](lean/Joint.lean), [Extreme](lean/Extreme.lean), [Longest](lean/Longest.lean) |
+| Proposition 8: one signed choice, all choices together through the second moment, and concentration | [Mixture](lean/Mixture.lean), [Lucky](lean/Lucky.lean), [Witness](lean/Witness.lean), [Window](lean/Window.lean), [Moment](lean/Moment.lean), [Lottery](lean/Lottery.lean), [Blowup](lean/Blowup.lean), [Fits](lean/Fits.lean), [Chance](lean/Chance.lean) |
+| Limits and strict inclusion | [Strict](lean/Strict.lean) |
+
+Lean proves Proposition 8 in every rank at once. The remaining axes are fixed coordinate vectors, so the law is the mixture times independent standard normals. Concentration uses the interpolation argument of Maurey and Pisier with exponent $2s^2/\pi^2$, which is enough here.
+
 ## Partial results
 
 | Paper step | Lean conclusion | Essential inputs still supplied |
@@ -42,7 +60,6 @@ The row functions in Lean are bounded and continuous. The paper takes them Lipsc
 | §6, Lemma 6, (10)–(12) | [Rotation.finite_tests](lean/Tests.lean), [Rotation.interpolation](lean/Rotation.lean) | Compact exceptional set and Gram realizations for the first. Regular polar factors and corrected overlap for the second |
 | §7, (13) to (14) | [Tree.from_rotation](lean/TreeFrame.lean) | Common rotation data, directional Gram lower bounds and finite tree paths |
 | §7, freshness after (15) | [Tree.fresh](lean/Fresh.lean) | Law of the uniform draw from an independent child array, existence of the iterated weak limits |
-| §9.2, Proposition 8, (19), (20) and second moment | [Sparse.second](lean/Second.lean) | Joint Gaussian exponential upper bound per pair, finite parameter inequalities |
 
 [Design.predictable](lean/Seed.lean) and [Product.grouped](lean/Transcript.lean) are statements about finite data that belong to Sections 3 and 4. The full proofs above reuse the construction behind the first and replace the second by their own version.
 
@@ -86,9 +103,7 @@ Fix the first signed support $S$ of size $k>0$ in $U$ of size $n$. Set $q=k/n$, 
 
 - [Pair](lean/Pair.lean) proves (19) in per-coordinate units. Its `single s` is $nI_n(s)/d$ and `pair s (t^2)` is $nJ_n/d$. The separate lemma `small_tilt` checks the Gaussian transform's parameter range.
 - [Support](lean/Support.lean) and [Expand](lean/Expand.lean) count inclusions without replacement and expand the product over $S$. [Signs](lean/Signs.lean) sums over Boolean assignments. [Uniform](lean/Uniform.lean) uses the positive power series and $q e^L\le1$ to match the exponent at $v=2tL/(1+t^2)$. [Overlap](lean/Overlap.lean) proves (20) in counts.
-- [Compensate](lean/Compensate.lean) cancels the pair saving against overlap rarity when $ds^2/4\le k(L-1)$. [Second](lean/Second.lean) sums over $0,1/k,\ldots,1$. Supply $0\le s\le1/2$ and a joint success probability `J T σ` bounded by $\exp(-d\,\mathrm{pair}(s,t^2))$ for every choice. This is the paper's Gaussian Chernoff input. The theorem bounds the sum by the count times $2(k+1)\exp(-2d\,\mathrm{single}(s))$. Dividing and averaging over the first signed choice gives the paper's second-moment bound.
-
-The Gaussian transforms, single success rate, parameter limits, first-to-second moment comparison, concentration and limiting fitted mixture are written. The restricted Brownian estimates in §9.1 are written in full in the paper.
+- [Compensate](lean/Compensate.lean) cancels the pair saving against overlap rarity when $ds^2/4\le k(L-1)$. [Second](lean/Second.lean) sums over $0,1/k,\ldots,1$. Supply $0\le s\le1/2$ and a joint success probability `J T σ` bounded by $\exp(-d\,\mathrm{pair}(s,t^2))$ for every choice. This is the paper's Gaussian Chernoff input. The theorem bounds the sum by the count times $2(k+1)\exp(-2d\,\mathrm{single}(s))$. Dividing and averaging over the first signed choice gives the paper's second-moment bound. [Joint](lean/Joint.lean) and [Lottery](lean/Lottery.lean) supply the Gaussian input and use the bound.
 
 ## Further boundaries
 

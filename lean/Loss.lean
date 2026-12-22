@@ -278,7 +278,7 @@ theorem products_score_upper (hu : 0 < u) {η : ℝ} (hη : 0 < η) :
   linarith
 
 /-- **Theorem 3, samples, lower bound.** For small fixed `p`, deterministic procedures with a
-constant number of rounds and one column per request reach the score
+fixed number of rounds and one column per request reach the score
 `u + (2√2/3 - η) √(p log (1/p))` with probability tending to one. -/
 theorem products_score_lower (u : ℝ) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ p : ℝ in 𝓝[>] 0, ∀ {n d : ℕ → ℕ}, Growing n d u → (∀ k, 1 ≤ d k) →

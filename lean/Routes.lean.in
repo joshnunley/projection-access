@@ -5,6 +5,7 @@ import TreeFrame
 import Fresh
 import Second
 import Theorems
+import Strict
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the Access namespace, including opaque theorem proofs.
@@ -67,7 +68,17 @@ def tests : List (Name × List Name × List Name) :=
       `Access.Plan.succeeds,`Access.Narrow.output_eq,`Access.Procedure.exists_fix],
       [`Access.Rotation.interpolation,`Access.rounds_upper]),
    (`Access.products_attained, [`Access.rounds_attained,`Access.outputs_rounds,
-      `Access.Plan.succeeds], [`Access.Rotation.interpolation,`Access.products_upper])]
+      `Access.Plan.succeeds], [`Access.Rotation.interpolation,`Access.products_upper]),
+   (`Access.restricted_score, [`Access.region_upper,`Access.output_score,`Access.Timing.hitting,
+      `Access.Timing.early,`Access.outputs_lower,`Access.Floor.shift_score],
+      [`Access.extreme_upper,`Access.explicit_fit]),
+   (`Access.free_score, [`Access.free_upper,`Access.extreme_upper,`Access.explicit_fit,
+      `Access.some_success,`Access.Sparse.second,`Access.Exposure.joint_tail,`Access.fits_prob,
+      `Access.Blow.blowup_mat,`Access.Exposure.window,`Access.threeNormal_score],
+      [`Access.region_upper,`Access.products_confined]),
+   (`Access.region_strict, [`Access.region_subset_free,`Access.region_lead,
+      `Access.products_attained,`Access.products_confined,`Access.region_upper,
+      `Access.explicit_fit], [`Access.Rotation.interpolation])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do
