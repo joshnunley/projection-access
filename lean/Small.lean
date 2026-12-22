@@ -56,13 +56,14 @@ variable {a b a' b' : ∀ t, Fin (n t) → ℝ}
 lemma small_of_le {f : T → ℝ} (h : ∀ᶠ t in l, ip (a t) (a t) ≤ f t) (hf : Tendsto f l (𝓝 0)) :
     Small l a :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hf
-    (Eventually.of_forall fun t => ip_nonneg _) h
+    (Eventually.of_forall fun _ => ip_nonneg _) h
 
 lemma Small.congr (h : Small l a) (e : ∀ᶠ t in l, a t = b t) : Small l b :=
   Tendsto.congr' (by filter_upwards [e] with t ht; rw [ht]) h
 
 lemma small_zero : Small l (fun t => (0 : Fin (n t) → ℝ)) := by
-  simp [Small, ip]
+  simp only [Small, ip, zero_dotProduct, mul_zero]
+  exact tendsto_const_nhds
 
 lemma Small.add (ha : Small l a) (hb : Small l b) : Small l fun t => a t + b t := by
   refine small_of_le (Eventually.of_forall fun t => ip_add_le (a t) (b t)) ?_
@@ -75,10 +76,10 @@ lemma Small.smul (ha : Small l a) {c : T → ℝ} {C : ℝ} (hc : Tendsto c l (�
 
 lemma Small.neg (ha : Small l a) : Small l fun t => -a t := by
   have h := ha.smul (tendsto_const_nhds (x := (-1 : ℝ)))
-  exact h.congr (Eventually.of_forall fun t => by simp)
+  exact h.congr (Eventually.of_forall fun _ => by simp)
 
 lemma Small.sub (ha : Small l a) (hb : Small l b) : Small l fun t => a t - b t :=
-  (ha.add hb.neg).congr (Eventually.of_forall fun t => (sub_eq_add_neg _ _).symm)
+  (ha.add hb.neg).congr (Eventually.of_forall fun _ => (sub_eq_add_neg _ _).symm)
 
 lemma Small.sum {ι : Type*} {s : Finset ι} {a : ι → ∀ t, Fin (n t) → ℝ}
     (h : ∀ i ∈ s, Small l (a i)) : Small l fun t => ∑ i ∈ s, a i t := by
@@ -88,7 +89,8 @@ lemma Small.sum {ι : Type*} {s : Finset ι} {a : ι → ∀ t, Fin (n t) → �
   | insert i s hi ih =>
     have h1 := (h i (Finset.mem_insert_self i s)).add
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-    exact h1.congr (Eventually.of_forall fun t => (Finset.sum_insert hi).symm)
+    refine h1.congr (Eventually.of_forall fun t => ?_)
+    exact (Finset.sum_insert (f := fun i => a i t) hi).symm
 
 lemma Tame.smul_small (hb : Tame l b) {c : T → ℝ} (hc : Tendsto c l (𝓝 0)) :
     Small l fun t => c t • b t := by
