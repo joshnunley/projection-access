@@ -1,15 +1,50 @@
 # Proof map
 
-Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 86 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 176 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+
+## Matrix products
+
+Theorem 2 and the part of Theorem 1 about products are proved from the definitions, with no assumption beyond the three standard axioms. The statements to read are `rounds_confined`, `rounds_attained`, `products_confined` and `products_attained` in [Theorems](lean/Theorems.lean).
+
+**Definitions.** [Region](lean/Region.lean) defines `Schedule`, the inputs (a uniform seed and independent Gaussian increments), the sigma-fields `before`, the two inequalities of (2) as `Delayed`, the output law (3), the distances `W2` and `distW2`, and the regions `region r u` and `roundRegion r m u` as closures. [Procedure](lean/Procedure.lean) defines a procedure with a seed. In each round it requests $XV$ and then $X^\top H$, both of width $w$, through arbitrary measurable functions of the seed and all earlier replies. It then returns an orthonormal frame. An empty request is the zero matrix. The theorems use $\sqrt{d/n}\to u$ with $d\to\infty$. The real number $u$ is otherwise unrestricted in Lean, where zero is allowed.
+
+**Confinement** (`rounds_upper`, `products_upper`). For each tolerance there is $\kappa>0$ with failure probability at most $e^{-\kappa d}$, uniformly over all procedures whose widths are at most $\kappa d$, respectively whose total number of columns is at most $\kappa d$.
+
+| Step of Section 4 or 2 | Modules |
+|---|---|
+| Conditional law of the unseen part (6), and an exact simulation of the transcript of any adaptive sequence of requests | [Reveal](lean/Reveal.lean), [Micro](lean/Micro.lean), [Machine](lean/Machine.lean), [Run](lean/Run.lean), [Path](lean/Path.lean), [Persist](lean/Persist.lean) |
+| Length, column and staircase bounds with exponential tails | [Tail](lean/Tail.lean), [Net](lean/Net.lean), [Size](lean/Size.lean) |
+| Empirical test averages, uniformly over the coefficients chosen last | [Past](lean/Past.lean), [Sums](lean/Sums.lean), [Mesh](lean/Mesh.lean), [Good](lean/Good.lean), [Event](lean/Event.lean), [Trials](lean/Trials.lean) |
+| Additional information, small violations and escaping second moment (Lemma 4) | [Marks](lean/Marks.lean), [Slack](lean/Slack.lean), [Escape](lean/Escape.lean), with [Couple](lean/Couple.lean), [Normal](lean/Normal.lean), [Cross](lean/Cross.lean) |
+| Weak limit of increments and shifts, and its uniform form | [Limit](lean/Limit.lean), [Triangle](lean/Triangle.lean), [Cells](lean/Cells.lean) |
+| Blocks for fixed rounds, groups of small trace otherwise | [Block](lean/Block.lean), [Passes](lean/Passes.lean), [Transfer](lean/Transfer.lean), [Groups](lean/Groups.lean) |
+| Conclusion | [Confine](lean/Confine.lean) |
+
+The Lean proof exposes one direction at a time, where the paper reveals blocks and uses the polar factor of a block. Uniformity comes from a compactness argument. It gives no explicit value of $\kappa$.
+
+**Attainment** (`rounds_lower`, `products_lower`). For each member of a region and each tolerance, a deterministic procedure succeeds with probability tending to one.
+
+| Step of Section 3 | Modules |
+|---|---|
+| Completion and orthogonal directions, (4) | [Seed](lean/Seed.lean) and its imports, [Decompose](lean/Decompose.lean), [Timely](lean/Timely.lean) |
+| Chronological orthogonalization, (5), and approximation by bounded continuous functions | [Chrono](lean/Chrono.lean), [Approx](lean/Approx.lean), [Frame](lean/Frame.lean), [Member](lean/Member.lean), [Assemble](lean/Assemble.lean), [Attain](lean/Attain.lean) |
+| The algorithm as a procedure, and its transcript | [Plan](lean/Plan.lean), [Replay](lean/Replay.lean) |
+| Computed increments follow the ideal ones | [Samples](lean/Samples.lean), [Small](lean/Small.lean), [Follow](lean/Follow.lean), [Rows](lean/Rows.lean), [Reach](lean/Reach.lean) |
+| At most $r$ columns in every request | [Slim](lean/Slim.lean) |
+| Choice of the seed, and the passage from finitely many increments to rounds | [Achieve](lean/Achieve.lean), [Prepend](lean/Prepend.lean) |
+
+The row functions in Lean are bounded and continuous. The paper takes them Lipschitz in order to bound the sensitivity of the algorithm, which is not formalized. The operation count is not formalized either.
+
+## Partial results
 
 | Paper step | Lean conclusion | Essential inputs still supplied |
 |---|---|---|
-| §3.1, (2) to (4) | [Design.predictable](lean/Seed.lean) | Ordered rows of the covariance factors, their budget inequalities, positive-mass initial seed events |
-| §4.1–2, (8) and grouped predictors | [Product.grouped](lean/Transcript.lean) | Orthogonal transcript blocks, normalized coefficients, retained indices and mesh bound |
 | §6, Lemma 6, (10)–(12) | [Rotation.finite_tests](lean/Tests.lean), [Rotation.interpolation](lean/Rotation.lean) | Compact exceptional set and Gram realizations for the first. Regular polar factors and corrected overlap for the second |
 | §7, (13) to (14) | [Tree.from_rotation](lean/TreeFrame.lean) | Common rotation data, directional Gram lower bounds and finite tree paths |
 | §7, freshness after (15) | [Tree.fresh](lean/Fresh.lean) | Law of the uniform draw from an independent child array, existence of the iterated weak limits |
 | §9.2, Proposition 8, (19), (20) and second moment | [Sparse.second](lean/Second.lean) | Joint Gaussian exponential upper bound per pair, finite parameter inequalities |
+
+[Design.predictable](lean/Seed.lean) and [Product.grouped](lean/Transcript.lean) are statements about finite data that belong to Sections 3 and 4. The full proofs above reuse the construction behind the first and replace the second by their own version.
 
 ## From the two prediction bounds to orthogonal directions
 
@@ -23,13 +58,13 @@ The conclusion `Built` in [Realize.lean](lean/Realize.lean) gives a finite auxil
 - [Defect](lean/Defect.lean) factors a nonnegative difference of Grams. [Augment](lean/Augment.lean) proves that making the extra coordinates available initially preserves the squared prediction errors.
 - [Direction](lean/Direction.lean), [Residual](lean/Residual.lean) and [Select](lean/Select.lean) justify choosing each new unit vector, including rank-deficient cases. [Construct](lean/Construct.lean) proves exact exhaustion. The proofs are existential and noncomputable.
 
-The spectral square roots and row indexing, chronological orthogonalization of the function parts in (5), approximation, Gaussian sampling, QR limit, cost, seed fixing and stability of the implemented algorithm are written arguments.
+The modules listed under attainment supply the square roots, the row indexing, the seed events and everything after this decomposition.
 
-## Transcript and stability
+## Finite charge bound and tests for stability
 
 In [Transcript.lean](lean/Transcript.lean), fix a unit vector $x$. The Lean variable `L i` is $L_i x$ in (7), padded with zero coordinates to a common width. The contraction `U i` selects the leading transpose coordinates, or is zero for the first block. The isometries `D i` are the left blocks $B_{i-1}$ for $i>1$. For the zero first block one can adjoin a separate orthogonal summand and embed there. Thus `h i` is $H_i x/\sqrt n$ in the original summand and the summed squared coefficients are one. The two finite sets are the prefix just before and through the group. For a singleton set `known = true`, since its shift is available before its Gaussian draw. Otherwise the group weight is at most the trace mesh. The conclusion includes both the delayed bound and the sharper total $1-\|L_1x\|^2$. Only the latter needs the zero first block.
 
-The enhanced transcript, polar and Gaussian error estimates, uniformity over adaptively chosen coefficients, compactness, and the reduction from scalar measurements by Zhang and Sun's Theorem 10 are written. No concentration or algorithmic result follows from the finite charge bound alone.
+The modules listed under confinement prove the probabilistic part of this section for products. The reduction from scalar measurements by Zhang and Sun's Theorem 10 is written.
 
 For the common rotation, [Powers](lean/Powers.lean) detects nonreal values by a negative real part of some positive power. [Hermitian](lean/Hermitian.lean) applies this to $(x+iy)^*B(x+iy)$, deriving symmetry, positivity and the upper bound $B\preceq K$ from all tests and the two Grams. [Tests](lean/Tests.lean) extracts a finite family with a strictly positive margin for each test on its open set. The input is any compact set of compatible cross Grams disjoint from the desired interval. The paper gives compactness via the two-state block Gram and normalizes the detecting tests. The scalar tilt theorem, its application to tensor powers and the tilt cost are written.
 
@@ -57,4 +92,4 @@ The Gaussian transforms, single success rate, parameter limits, first-to-second 
 
 ## Further boundaries
 
-The escaping-moment and fixed-round correction in §2, the continuous schedule and separation argument in §8, and the cited unrestricted comparison all remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.
+The reduction from scalar to matrix measurements in §4.3, the Lipschitz bound and operation count in §3, the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.

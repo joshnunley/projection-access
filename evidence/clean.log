@@ -1,5 +1,4 @@
-SLURM 9545702 114 x1001c2s7b1n0 Mon Dec 21 07:10:00 UTC 2026
-Digest inventory matches evidence/sources.sha256 39
+Digest inventory matches evidence/sources.sha256 89
 Schedule passed. Singular noncommuting increments, delay, total and round controls.
 Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
 Overlap passed. 29514 signed second choices and 135 exact exponential moments.
@@ -132,6 +131,146 @@ Checking Compensate.lean
 Checking Second.lean
 'Access.Sparse.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.Sparse.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reveal.lean
+'Access.Exposure.reveal_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.reveal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Micro.lean
+'Access.Exposure.law_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.law_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Machine.lean
+'Access.Exposure.Query.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Run.lean
+'Access.Exposure.run_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Path.lean
+'Access.Exposure.sim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.img_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tail.lean
+'Access.Exposure.chi_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.chi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.integral_exp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Net.lean
+'Access.Exposure.exists_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.opNorm_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Past.lean
+'Access.Exposure.glue_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.lintegral_exp_predictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sums.lean
+'Access.Exposure.law_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.past_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Size.lean
+'Access.Exposure.stair_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.inside_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.column_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mesh.lean
+'Access.Exposure.exists_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.comb_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Good.lean
+'Access.Exposure.len_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.exp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Event.lean
+'Access.Exposure.bad_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.bad_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.bad_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Trials.lean
+'Access.Exposure.good_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Region.lean
+'Access.delay_of_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.char_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Couple.lean
+'Access.weak_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Marks.lean
+'Access.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Normal.lean
+'Access.gauss_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.sum_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.gauss_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slack.lean
+'Access.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cross.lean
+'Access.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Escape.lean
+'Access.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Limit.lean
+'Access.limit_loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Triangle.lean
+'Access.W2_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.distW2_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cells.lean
+'Access.cells_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Block.lean
+'Access.gram_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Passes.lean
+'Access.cells_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer.lean
+'Access.good_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Groups.lean
+'Access.products_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.rounds_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Persist.lean
+'Access.Exposure.fits_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Procedure.lean
+'Access.Procedure.output_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Procedure.known_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Confine.lean
+'Access.rounds_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.products_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Samples.lean
+'Access.empirical_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.W2_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.average_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Plan.lean
+'Access.Plan.procedure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Replay.lean
+'Access.Plan.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.dirs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.output_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small.lean
+'Access.ip_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.uniform_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Follow.lean
+'Access.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.Track.rows_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.Track.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.Track.output_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rows.lean
+'Access.data_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.typical_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reach.lean
+'Access.Plan.output_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Plan.succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx.lean
+'Access.approx_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.nice_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frame.lean
+'Access.Frame.build_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Frame.coeff_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chrono.lean
+'Access.chrono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Design.realize_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Decompose.lean
+'Access.schedule_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.seed_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Timely.lean
+'Access.delayed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Member.lean
+'Access.frame_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assemble.lean
+'Access.Frame.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attain.lean
+'Access.plan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slim.lean
+'Access.Narrow.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Achieve.lean
+'Access.rounds_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prepend.lean
+'Access.products_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Theorems.lean
+'Access.rounds_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.rounds_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.products_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.products_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 BEGIN ROUTES
 Access.Design.predictable reaches 54 project constants including itself
     Access.Design.predictable -> Access.Design.seed
@@ -192,11 +331,49 @@ Access.Sparse.second reaches 45 project constants including itself
     Access.Sparse.second -> Access.Sparse.cover
     NO ROUTE to Access.Tree.from_rotation
     NO ROUTE to Access.Design.predictable
+Access.rounds_confined reaches 655 project constants including itself
+    Access.rounds_confined -> Access.rounds_upper
+    Access.rounds_confined -> Access.rounds_upper -> Access.Exposure.good_event
+    Access.rounds_confined -> Access.rounds_upper -> Access.Procedure.far_le -> Access.Exposure.run_joint
+    Access.rounds_confined -> Access.rounds_upper -> Access.Procedure.far_le -> Access.Procedure.output_fill
+    Access.rounds_confined -> Access.rounds_upper -> Access.rounds_near
+    Access.rounds_confined -> Access.rounds_upper -> Access.Exposure.good_event -> Access.Exposure.bad_test -> Access.Exposure.mesh_union -> Access.Exposure.gap_tail -> Access.Exposure.past_test
+    Access.rounds_confined -> Access.rounds_upper -> Access.rounds_near -> Access.cells_near -> Access.limit_loose -> Access.weak_coupling
+    Access.rounds_confined -> Access.rounds_upper -> Access.rounds_near -> Access.cells_near -> Access.limit_loose -> Access.escape
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.rounds_lower
+Access.products_confined reaches 697 project constants including itself
+    Access.products_confined -> Access.products_upper
+    Access.products_confined -> Access.products_upper -> Access.Exposure.good_event
+    Access.products_confined -> Access.products_upper -> Access.products_near
+    Access.products_confined -> Access.products_upper -> Access.products_near -> Access.cells_near -> Access.tighten
+    Access.products_confined -> Access.products_upper -> Access.products_near -> Access.cells_near -> Access.limit_loose -> Access.escape
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.rounds_near
+    NO ROUTE to Access.products_lower
+Access.rounds_attained reaches 857 project constants including itself
+    Access.rounds_attained -> Access.rounds_lower
+    Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists
+    Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists -> Access.frame_exists -> Access.chrono
+    Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists -> Access.frame_exists
+    Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists -> Access.frame_exists -> Access.delayed_rows -> Access.represent_rows -> Access.Design.realize_le
+    Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists -> Access.frame_exists -> Access.delayed_rows -> Access.represent_rows -> Access.Design.realize_le -> Access.Design.decomposition -> Access.Design.Selection.exhaust
+    Access.rounds_attained -> Access.rounds_lower -> Access.Plan.succeeds
+    Access.rounds_attained -> Access.rounds_lower -> Access.Narrow.output_eq
+    Access.rounds_attained -> Access.rounds_lower -> Access.Procedure.exists_fix
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.rounds_upper
+Access.products_attained reaches 884 project constants including itself
+    Access.products_attained -> Access.rounds_attained
+    Access.products_attained -> Access.outputs_rounds
+    Access.products_attained -> Access.rounds_attained -> Access.rounds_lower -> Access.Plan.succeeds
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.products_upper
 Proof dependency routes passed.
 END ROUTES
-PASS 29 modules and 86 named standard-only reports.
+PASS 79 modules and 176 named standard-only reports.
 END LEAN
-PASS 29 modules and 86 named standard-only reports.
+PASS 79 modules and 176 named standard-only reports.
 Rejected forbidden dependency, renamed, missing and duplicated reports.
-Digest inventory matches evidence/sources.sha256 39
+Digest inventory matches evidence/sources.sha256 89
 Fresh Lean and exact checks passed.

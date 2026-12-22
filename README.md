@@ -2,15 +2,23 @@
 
 Verification companion to Joshua Nunley’s paper. It studies the empirical law of the rows of $XQ$ for an iid Gaussian $n$ by $d$ matrix and a fitted orthonormal frame of fixed width. The two restrictions are stability under small Gaussian perturbations and access through $o(nd)$ adaptive scalar linear measurements. Equality refers to confinement and attainability at every fixed positive tolerance in quadratic Wasserstein distance.
 
-## What the checks establish
+## What is proved in Lean
 
-- [Predictable decomposition](lean/Seed.lean) builds the orthonormal directions needed for the algorithm from conditional second-moment inequalities. It allows singular, noncommuting covariance increments.
-- [Transcript bound](lean/Transcript.lean) proves the stronger first-block budget and accounts for exactly which blocks can enter a predictor.
-- [Complex tests](lean/Tests.lean) detect cross Grams outside the positive interval. [Rotation](lean/Rotation.lean) checks the sign after symmetrization.
-- [Tree estimate](lean/TreeFrame.lean) derives the node loss from literal finite paths and a common linear map. [Fresh increments](lean/Fresh.lean) proves independence through two weak limits with measurable past records that may depend on all children.
-- [Sparse search](lean/Second.lean) derives the finite second-moment estimate from a joint Gaussian tail bound. This includes a uniform signed-overlap count.
+[Theorems.lean](lean/Theorems.lean) states the results on matrix products along sequences of dimensions. [Region.lean](lean/Region.lean) and [Procedure.lean](lean/Procedure.lean) contain the definitions they rest on, namely the prediction problem, both regions of laws, quadratic Wasserstein distance and measurable procedures with a seed. No theorem below assumes an unproved result.
 
-**The three main theorems have written proofs.** The formal results cover selected steps. For the precise inputs, conclusions, unverified links and equation numbers, read the [proof map](PROOFS.md). In particular the formalization does not derive the full Gaussian comparison, the asymptotics, the scalar-query simulator, or the price characterization.
+| Paper | Lean | Status |
+|---|---|---|
+| Theorem 2, confinement for a fixed number of rounds of width $o(d)$ | `rounds_confined`, with the exponential bound in `rounds_upper` | Proved |
+| Theorem 2, attainment in $m$ rounds of width at most $r$ | `rounds_attained`, `rounds_lower` | Proved |
+| Theorem 1, confinement for $o(d)$ products in any number of rounds | `products_confined`, with the exponential bound in `products_upper` | Proved |
+| Theorem 1, attainment by a deterministic procedure with a constant number of products | `products_attained`, `products_lower` | Proved |
+| Theorem 1, confinement for $o(nd)$ scalar measurements | | Written proof, using a theorem of Zhang and Sun |
+| Theorem 1, confinement for stable procedures | [Tests](lean/Tests.lean), [Rotation](lean/Rotation.lean), [TreeFrame](lean/TreeFrame.lean), [Fresh](lean/Fresh.lean) | Selected steps only |
+| Theorem 1, Lipschitz bound and operation count of the algorithm | | Written proof |
+| Sparse extremes (Theorem 3) | [Second](lean/Second.lean) | Finite second-moment estimate only |
+| One schedule (Theorem 7) | | Written proof |
+
+The [proof map](PROOFS.md) follows the argument module by module and lists the exact inputs of the partial results.
 
 ## Reproduce
 
@@ -20,10 +28,10 @@ From this directory with Python 3.10+, Bash, Git and Lean via elan installed, ru
 python3 -B verify.py
 ~~~
 
-The script uses the pinned Mathlib cache, compiles 29 project modules in order, checks 86 named axiom reports, audits selected proof dependencies, and runs small deterministic tests. A fresh dependency fetch needs network access. See [verification details](VERIFY.md) for the offline procedure, versions and trust assumptions.
+The script uses the pinned Mathlib cache, compiles 79 project modules in order, checks 176 named axiom reports, audits selected proof dependencies, and runs small deterministic tests. A fresh dependency fetch needs network access. See [verification details](VERIFY.md) for the offline procedure, versions and trust assumptions.
 
 For a quick inspection, [clean.log](evidence/clean.log) contains the replay, including explicit proof paths and negative controls. [Source hashes](evidence/sources.sha256) cover all proof and test inputs. [Record hashes](evidence/records.sha256) cover the source manifest, guides, environment check and saved replay.
 
 The [exact examples](tests/exact.py) use integers and rational numbers. They illustrate what failures the hypotheses rule out. The paper relies on no simulation or fitted constant. There are no external datasets.
 
-Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed this companion.
+Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed the first version of this companion.
