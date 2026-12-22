@@ -1,4 +1,4 @@
-Digest inventory matches evidence/sources.sha256 143
+Digest inventory matches evidence/sources.sha256 169
 Schedule passed. Singular noncommuting increments, delay, total and round controls.
 Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
 Overlap passed. 29514 signed second choices and 135 exact exponential moments.
@@ -455,6 +455,68 @@ Checking Summit.lean
 'Access.Summit.stable_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Seedwise.lean
 'Access.stable_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Adaptive.lean
+'Simulate.law_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chain.lean
+'Simulate.Chain.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tensor.lean
+'Simulate.form_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grow.lean
+'Simulate.trace_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pick.lean
+'Simulate.pick_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking State.lean
+'Simulate.ask_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Inv.lean
+'Simulate.Step.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moves.lean
+'Simulate.phi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Walk.lean
+'Simulate.Setup.walk_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rounding.lean
+'Simulate.pen_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Opnorm.lean
+'Simulate.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cover.lean
+'Simulate.norm_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coupled.lean
+'Simulate.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Survey.lean
+'Multi.survey_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stretch.lean
+'Simulate.nm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Protocol.lean
+'Simulate.Setup.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Simulation.lean
+'Simulate.questions_by_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Questions.lean
+'Multi.survey_by_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scalar.lean
+'Access.scalar_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.scalar_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.scalar_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sampling.lean
+'Access.stable_score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.scalar_score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.scalar_score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nudge.lean
+'Simulate.nrm_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simulate.past_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nearby.lean
+'Access.Near.big_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Near.rows_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Near.dirs_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Near.finish_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Firm.lean
+'Access.Near.firm_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Typical.lean
+'Access.Near.plan_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spread.lean
+'Access.Near.big_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lipschitz.lean
+'Access.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.stable_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.stable_score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 BEGIN ROUTES
 Access.Design.predictable reaches 54 project constants including itself
     Access.Design.predictable -> Access.Design.seed
@@ -535,7 +597,7 @@ Access.products_confined reaches 697 project constants including itself
     NO ROUTE to Access.Rotation.interpolation
     NO ROUTE to Access.rounds_near
     NO ROUTE to Access.products_lower
-Access.rounds_attained reaches 857 project constants including itself
+Access.rounds_attained reaches 863 project constants including itself
     Access.rounds_attained -> Access.rounds_lower
     Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists
     Access.rounds_attained -> Access.rounds_lower -> Access.plan_exists -> Access.frame_exists -> Access.chrono
@@ -547,7 +609,7 @@ Access.rounds_attained reaches 857 project constants including itself
     Access.rounds_attained -> Access.rounds_lower -> Access.Procedure.exists_fix
     NO ROUTE to Access.Rotation.interpolation
     NO ROUTE to Access.rounds_upper
-Access.products_attained reaches 884 project constants including itself
+Access.products_attained reaches 890 project constants including itself
     Access.products_attained -> Access.rounds_attained
     Access.products_attained -> Access.outputs_rounds
     Access.products_attained -> Access.rounds_attained -> Access.rounds_lower -> Access.Plan.succeeds
@@ -575,7 +637,7 @@ Access.free_score reaches 333 project constants including itself
     Access.free_score -> Access.threeNormal_score
     NO ROUTE to Access.region_upper
     NO ROUTE to Access.products_confined
-Access.region_strict reaches 1473 project constants including itself
+Access.region_strict reaches 1479 project constants including itself
     Access.region_strict -> Access.region_subset_free
     Access.region_strict -> Access.region_lead
     Access.region_strict -> Access.region_subset_free -> Access.region_fits -> Access.products_attained
@@ -591,11 +653,26 @@ Access.stable_confined reaches 1244 project constants including itself
     Access.stable_confined -> Access.Summit.stable_core -> Access.Hull.common_rotation
     NO ROUTE to Access.Rotation.interpolation
     NO ROUTE to Access.products_upper
+Access.scalar_confined reaches 1299 project constants including itself
+    Access.scalar_confined -> Access.scalar_upper
+    Access.scalar_confined -> Access.scalar_upper -> Access.products_upper
+    Access.scalar_confined -> Access.scalar_upper -> Multi.survey_by_products
+    Access.scalar_confined -> Access.scalar_upper -> Multi.survey_by_products -> Simulate.questions_by_products
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.Summit.stable_core
+Access.stable_attained reaches 1049 project constants including itself
+    Access.stable_attained -> Access.Near.finish_lip
+    Access.stable_attained -> Access.Near.finish_lip -> Access.Near.dirs_lip
+    Access.stable_attained -> Access.Near.plan_run
+    Access.stable_attained -> Access.Near.big_event
+    Access.stable_attained -> Access.plan_exists
+    NO ROUTE to Access.products_upper
+    NO ROUTE to Access.Summit.stable_core
 Proof dependency routes passed.
 END ROUTES
-PASS 133 modules and 306 named standard-only reports.
+PASS 159 modules and 342 named standard-only reports.
 END LEAN
-PASS 133 modules and 306 named standard-only reports.
+PASS 159 modules and 342 named standard-only reports.
 Rejected forbidden dependency, renamed, missing and duplicated reports.
-Digest inventory matches evidence/sources.sha256 143
+Digest inventory matches evidence/sources.sha256 169
 Fresh Lean and exact checks passed.
