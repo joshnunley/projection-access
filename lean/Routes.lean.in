@@ -4,6 +4,7 @@ import Tests
 import TreeFrame
 import Fresh
 import Second
+import Theorems
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the Access namespace, including opaque theorem proofs.
@@ -53,7 +54,20 @@ def tests : List (Name × List Name × List Name) :=
       `Access.Sparse.generating,`Access.Sparse.coins,`Access.Sparse.mgf,
       `Access.Sparse.positive_series,`Access.Sparse.uniform,`Access.Sparse.overlap,
       `Access.Sparse.compensate,`Access.Sparse.discrete,`Access.Sparse.cover],
-      [`Access.Tree.from_rotation,`Access.Design.predictable])]
+      [`Access.Tree.from_rotation,`Access.Design.predictable]),
+   (`Access.rounds_confined, [`Access.rounds_upper,`Access.Exposure.good_event,
+      `Access.Exposure.run_joint,`Access.Procedure.output_fill,`Access.rounds_near,
+      `Access.Exposure.past_test,`Access.weak_coupling,`Access.escape],
+      [`Access.Rotation.interpolation,`Access.rounds_lower]),
+   (`Access.products_confined, [`Access.products_upper,`Access.Exposure.good_event,
+      `Access.products_near,`Access.tighten,`Access.escape],
+      [`Access.Rotation.interpolation,`Access.rounds_near,`Access.products_lower]),
+   (`Access.rounds_attained, [`Access.rounds_lower,`Access.plan_exists,`Access.chrono,
+      `Access.frame_exists,`Access.Design.realize_le,`Access.Design.Selection.exhaust,
+      `Access.Plan.succeeds,`Access.Narrow.output_eq,`Access.Procedure.exists_fix],
+      [`Access.Rotation.interpolation,`Access.rounds_upper]),
+   (`Access.products_attained, [`Access.rounds_attained,`Access.outputs_rounds,
+      `Access.Plan.succeeds], [`Access.Rotation.interpolation,`Access.products_upper])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do
