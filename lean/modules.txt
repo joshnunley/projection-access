@@ -127,3 +127,4 @@ Canopy.lean
 Lift.lean
 Timber.lean
 Arbor.lean
+Gauge.lean
