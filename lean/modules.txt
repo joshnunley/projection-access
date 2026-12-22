@@ -151,3 +151,9 @@ Simulation.lean
 Questions.lean
 Scalar.lean
 Sampling.lean
+Nudge.lean
+Nearby.lean
+Firm.lean
+Typical.lean
+Spread.lean
+Lipschitz.lean

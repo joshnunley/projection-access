@@ -1,6 +1,6 @@
 # Proof map
 
-Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 330 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 342 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
 
 ## Matrix products
 
@@ -33,7 +33,17 @@ The Lean proof exposes one direction at a time, where the paper reveals blocks a
 | At most $r$ columns in every request | [Slim](lean/Slim.lean) |
 | Choice of the seed, and the passage from finitely many increments to rounds | [Achieve](lean/Achieve.lean), [Prepend](lean/Prepend.lean) |
 
-The row functions in Lean are bounded and continuous. The paper takes them Lipschitz in order to bound the sensitivity of the algorithm, which is not formalized. The operation count is not formalized either.
+**Lipschitz bound and noise stability** (`stable_attained`). The row functions of a plan are Lipschitz, as in the paper.
+
+| Step of "Stability and cost" | Modules |
+|---|---|
+| Normalizing and one orthogonalization step are stable away from zero | [Nudge](lean/Nudge.lean) |
+| The frame is a Lipschitz function of the matrix while no normalized vector is short | [Nearby](lean/Nearby.lean) |
+| For suitable fixed seeds no normalized vector is short, with probability tending to one | [Firm](lean/Firm.lean), [Typical](lean/Typical.lean) |
+| The operator norm of a Gaussian matrix | [Spread](lean/Spread.lean) |
+| Conclusion, noise stability and the sample lower bound of Theorem 3 | [Lipschitz](lean/Lipschitz.lean) |
+
+`Near.finish_lip` is stronger than the bound in the paper: the Frobenius distance of two frames is at most $C/\sqrt n$ times the operator norm of the difference of the two matrices. With it, noise stability follows at once, since a matrix and its noisy copy are both in the good set with high probability and differ by little in operator norm. So Lean does not use the Kirszbraun extension or the Hermite expansion of the paper. [Nudge](lean/Nudge.lean), [Firm](lean/Firm.lean), [Typical](lean/Typical.lean), the tail bound in [Spread](lean/Spread.lean) and the definitions in [Nearby](lean/Nearby.lean) are copied from the empty bands companion at commit b8ae4b0. The operation count is not formalized.
 
 ## Noise-stable procedures
 
@@ -63,7 +73,7 @@ Lean takes a different route from the paper in two places. For Lemma 5 it averag
 
 ## Sparse extremes
 
-Theorem 3 is proved from the definitions, apart from the sample lower bound for stable procedures, which needs the Lipschitz bound. The statements to read are `restricted_score`, `products_score_upper` and `products_score_lower` in [Loss](lean/Loss.lean), `stable_score_upper`, `scalar_score_upper` and `scalar_score_lower` in [Sampling](lean/Sampling.lean) and `explicit_fit`, `free_score`, `sample_score` and `region_strict` in [Strict](lean/Strict.lean).
+Theorem 3 is proved from the definitions. The statements to read are `restricted_score`, `products_score_upper` and `products_score_lower` in [Loss](lean/Loss.lean), `stable_score_upper`, `scalar_score_upper` and `scalar_score_lower` in [Sampling](lean/Sampling.lean), `stable_score_lower` in [Lipschitz](lean/Lipschitz.lean) and `explicit_fit`, `free_score`, `sample_score` and `region_strict` in [Strict](lean/Strict.lean).
 
 **Definitions.** [Score](lean/Score.lean) defines $F_p$ as a supremum over weights in $[0,1]$ with mean $p$, which splits ties. `gain p` is $\sqrt{H_p}$. [Fits](lean/Fits.lean) defines `free r n d`, the region $\mathcal U_r(u)$ along given dimensions. `threeNormal r p a` in [Witness](lean/Witness.lean) is a standard Gaussian vector in dimension $r+1$ whose first coordinate is shifted by $\pm a/\sqrt p$ with probability $p/2$ each.
 
@@ -133,4 +143,4 @@ Fix the first signed support $S$ of size $k>0$ in $U$ of size $n$. Set $q=k/n$, 
 
 ## Further boundaries
 
-The Lipschitz bound and operation count in §3 (and with them the attainment by a stable procedure), the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.
+The operation count in §3, the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.

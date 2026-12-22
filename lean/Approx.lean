@@ -153,32 +153,92 @@ theorem approx_frame {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H
         have : (0 : ℝ) ≤ N := Nat.cast_nonneg N
         nlinarith
 
-/-- A bounded uniformly continuous function of the seed and of the first `t` increments. -/
+/-- A bounded Lipschitz function of the seed and of the first `t` increments. -/
 structure Nice {r J : ℕ} (t : ℕ) (g : Input r J → ℝ) : Prop where
-  cont : UniformContinuous g
+  lip : ∃ K, LipschitzWith K g
   bdd : ∃ M, ∀ x, |g x| ≤ M
   dep : ∀ s x y, (∀ j : Fin J, j.1 < t → x j = y j) → g (s, x) = g (s, y)
+
+/-- A bounded uniformly continuous function is uniformly close to a bounded Lipschitz one. -/
+lemma lipschitz_approx {X : Type*} [PseudoMetricSpace X] {g : X → ℝ} (hg : UniformContinuous g)
+    {C : ℝ} (hC : ∀ x, |g x| ≤ C) {η : ℝ} (hη : 0 < η) :
+    ∃ h : X → ℝ, (∃ K, LipschitzWith K h) ∧ (∀ x, |h x| ≤ C) ∧ ∀ x, |g x - h x| ≤ η := by
+  rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
+  · exact ⟨g, ⟨0, LipschitzWith.of_dist_le_mul fun x => (hX.false x).elim⟩, hC,
+      fun x => (hX.false x).elim⟩
+  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC x₀)
+  obtain ⟨δ, hδ, hgδ⟩ := Metric.uniformContinuous_iff.1 hg η hη
+  obtain ⟨K, hK⟩ : ∃ K : ℝ, K = (2 * C + 1) / δ := ⟨_, rfl⟩
+  have K0 : 0 ≤ K := by rw [hK]; positivity
+  have Kδ : K * δ = 2 * C + 1 := by rw [hK]; field_simp
+  have low : ∀ x y, -C ≤ g y + K * dist x y := fun x y => by
+    have := (abs_le.1 (hC y)).1
+    have := mul_nonneg K0 (dist_nonneg (x := x) (y := y))
+    linarith
+  have bdd : ∀ x, BddBelow (Set.range fun y => g y + K * dist x y) := fun x =>
+    ⟨-C, fun _ ⟨y, hy⟩ => hy ▸ low x y⟩
+  have : Nonempty X := ⟨x₀⟩
+  obtain ⟨h, hh⟩ : ∃ h : X → ℝ, h = fun x => ⨅ y, g y + K * dist x y := ⟨_, rfl⟩
+  have up : ∀ x y, h x ≤ g y + K * dist x y := fun x y => by
+    rw [hh]; exact ciInf_le (bdd x) y
+  have self : ∀ x, h x ≤ g x := fun x => by simpa using up x x
+  have down : ∀ x, -C ≤ h x := fun x => by rw [hh]; exact le_ciInf (low x)
+  refine ⟨h, ⟨⟨K, K0⟩, LipschitzWith.of_le_add_mul ⟨K, K0⟩ fun x x' => ?_⟩, fun x => ?_,
+    fun x => ?_⟩
+  · change h x ≤ h x' + K * dist x x'
+    have : h x - K * dist x x' ≤ h x' := by
+      conv_rhs => rw [hh]
+      refine le_ciInf fun y => ?_
+      have h1 := up x y
+      have h2 := mul_le_mul_of_nonneg_left (dist_triangle x x' y) K0
+      rw [mul_add] at h2
+      linarith
+    linarith
+  · exact abs_le.2 ⟨down x, (self x).trans (abs_le.1 (hC x)).2⟩
+  · have near : g x - η ≤ h x := by
+      rw [hh]
+      refine le_ciInf fun y => ?_
+      by_cases hd : dist x y < δ
+      · have h1 := hgδ hd
+        rw [Real.dist_eq] at h1
+        have := (abs_lt.1 h1).2
+        have := mul_nonneg K0 (dist_nonneg (x := x) (y := y))
+        linarith
+      · have h1 := mul_le_mul_of_nonneg_left (not_lt.1 hd) K0
+        have := (abs_le.1 (hC x)).2
+        have := (abs_le.1 (hC y)).1
+        linarith
+    rw [abs_le]
+    exact ⟨by linarith [self x], by linarith⟩
 
 section nice
 variable {r J t : ℕ}
 
+lemma Nice.cont {g : Input r J → ℝ} (hg : Nice t g) : UniformContinuous g := by
+  obtain ⟨K, h⟩ := hg.lip
+  exact h.uniformContinuous
+
 lemma nice_zero : Nice t (fun _ : Input r J => (0 : ℝ)) :=
-  ⟨uniformContinuous_const, ⟨0, by simp⟩, fun _ _ _ _ => rfl⟩
+  ⟨⟨0, LipschitzWith.const 0⟩, ⟨0, by simp⟩, fun _ _ _ _ => rfl⟩
 
 lemma Nice.add {g h : Input r J → ℝ} (hg : Nice t g) (hh : Nice t h) :
     Nice t fun x => g x + h x := by
   obtain ⟨M, hM⟩ := hg.bdd
   obtain ⟨M', hM'⟩ := hh.bdd
-  exact ⟨hg.cont.add hh.cont, ⟨M + M', fun x => (abs_add_le _ _).trans (add_le_add (hM x) (hM' x))⟩,
+  obtain ⟨K, hK⟩ := hg.lip
+  obtain ⟨K', hK'⟩ := hh.lip
+  exact ⟨⟨K + K', hK.add hK'⟩, ⟨M + M', fun x => (abs_add_le _ _).trans (add_le_add (hM x) (hM' x))⟩,
     fun s x y h => by rw [hg.dep s x y h, hh.dep s x y h]⟩
 
 lemma Nice.smul {g : Input r J → ℝ} (hg : Nice t g) (c : ℝ) : Nice t fun x => c * g x := by
   obtain ⟨M, hM⟩ := hg.bdd
-  refine ⟨hg.cont.const_mul' c, ⟨|c| * M, fun x => ?_⟩, fun s x y h => by rw [hg.dep s x y h]⟩
+  obtain ⟨K, hK⟩ := hg.lip
+  refine ⟨⟨_, (lipschitzWith_smul c).comp hK⟩, ⟨|c| * M, fun x => ?_⟩,
+    fun s x y h => by rw [hg.dep s x y h]⟩
   rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hM x) (abs_nonneg _)
 
 lemma Nice.mono {t' : ℕ} (ht : t ≤ t') {g : Input r J → ℝ} (hg : Nice t g) :
-    Nice t' g := ⟨hg.cont, hg.bdd, fun s x y h => hg.dep s x y fun j hj => h j (hj.trans_le ht)⟩
+    Nice t' g := ⟨hg.lip, hg.bdd, fun s x y h => hg.dep s x y fun j hj => h j (hj.trans_le ht)⟩
 
 variable (ρ : Measure (Input r J)) [IsProbabilityMeasure ρ]
 
@@ -219,12 +279,14 @@ theorem nice_dense {ψ : Input r J → ℝ} (hψ : MemLp ψ 2 ρ)
     (hdep : ∀ s x y, (∀ j : Fin J, j.1 < t → x j = y j) → ψ (s, x) = ψ (s, y))
     (hm : Measurable ψ) : hψ.toLp ψ ∈ closure (niceSpace ρ t : Set (Lp ℝ 2 ρ)) := by
   let mask : Input r J → Input r J := fun x => (x.1, fun j => if j.1 < t then x.2 j else 0)
-  have hmu : UniformContinuous mask := by
-    refine uniformContinuous_fst.prodMk (uniformContinuous_pi.2 fun j => ?_)
-    by_cases h : j.1 < t
-    · simp only [if_pos h]
-      exact (Pi.uniformContinuous_proj _ j).comp uniformContinuous_snd
-    · simp only [if_neg h]; exact uniformContinuous_const
+  have hmu : LipschitzWith 1 mask := by
+    refine LipschitzWith.of_dist_le_mul fun x y => ?_
+    rw [NNReal.coe_one, one_mul, Prod.dist_eq, Prod.dist_eq]
+    refine max_le_max le_rfl ((dist_pi_le_iff dist_nonneg).2 fun j => ?_)
+    simp only [mask]
+    split_ifs
+    · exact dist_le_pi_dist x.2 y.2 j
+    · rw [dist_self]; exact dist_nonneg
   have hmm : Measurable mask := hmu.continuous.measurable
   have e : ψ ∘ mask = ψ := by
     funext x
@@ -235,26 +297,41 @@ theorem nice_dense {ψ : Input r J → ℝ} (hψ : MemLp ψ 2 ρ)
     rw [memLp_map_measure_iff hm.aestronglyMeasurable hmm.aemeasurable, e]; exact hψ
   refine EMetric.mem_closure_iff.2 fun ε hε => ?_
   obtain ⟨ε', hε', hlt⟩ := exists_between hε
-  obtain ⟨g, hg1, hg2, hg3⟩ := compact_approx (ρ.map mask) h1 hε'.ne'
-  have hn : Nice t (g ∘ mask) := by
-    refine ⟨(hg1.uniformContinuous_of_continuous hg3).comp hmu, ?_, fun s x y h => ?_⟩
-    · obtain ⟨C, hC⟩ := hg1.exists_bound_of_continuous hg3
-      exact ⟨C, fun x => by simpa using hC (mask x)⟩
+  have htop : ε' ≠ ⊤ := ne_top_of_lt hlt
+  have half : ε' / 2 ≠ 0 := by simpa using hε'.ne'
+  obtain ⟨g, hg1, hg2, hg3⟩ := compact_approx (ρ.map mask) h1 half
+  obtain ⟨C, hC⟩ := hg1.exists_bound_of_continuous hg3
+  have hη : 0 < (ε' / 2).toReal :=
+    ENNReal.toReal_pos half (ENNReal.div_ne_top htop two_ne_zero)
+  obtain ⟨h, ⟨K, hK⟩, hbd, hclose⟩ := lipschitz_approx (hg1.uniformContinuous_of_continuous hg3)
+    (fun x => by simpa using hC x) hη
+  have hn : Nice t (h ∘ mask) := by
+    refine ⟨⟨_, hK.comp hmu⟩, ⟨C, fun x => hbd (mask x)⟩, fun s x y h' => ?_⟩
     · simp only [Function.comp_apply, mask]
       congr 2
       funext j
       split_ifs with hj
-      · exact h j hj
+      · exact h' j hj
       · rfl
   refine ⟨(hn.memLp ρ).toLp _, ⟨_, hn, (hn.memLp ρ).coeFn_toLp⟩, ?_⟩
   rw [Lp.edist_toLp_toLp]
-  have h2 : ψ - g ∘ mask = (ψ - g) ∘ mask := by
+  have h2 : ψ - h ∘ mask = (ψ - h) ∘ mask := by
     funext x
     simp only [Pi.sub_apply, Function.comp_apply]
     rw [← congrFun e x]; rfl
-  rw [h2, ← eLpNorm_map_measure (hm.aestronglyMeasurable.sub hg3.aestronglyMeasurable)
-    hmm.aemeasurable]
-  exact hg2.trans_lt hlt
+  have hhm : Measurable h := hK.continuous.measurable
+  rw [h2, ← eLpNorm_map_measure (hm.sub hhm).aestronglyMeasurable hmm.aemeasurable]
+  have h3 : eLpNorm (g - h) 2 (ρ.map mask) ≤ ε' / 2 := by
+    refine (eLpNorm_le_of_ae_bound (C := (ε' / 2).toReal)
+      (Eventually.of_forall fun x => by simpa using hclose x)).trans ?_
+    rw [measure_univ, ENNReal.one_rpow, one_mul,
+      ENNReal.ofReal_toReal (ENNReal.div_ne_top htop two_ne_zero)]
+  have h4 : ψ - h = (ψ - g) + (g - h) := by abel
+  rw [h4]
+  refine (eLpNorm_add_le (hm.aestronglyMeasurable.sub hg3.aestronglyMeasurable)
+    (hg3.aestronglyMeasurable.sub hhm.aestronglyMeasurable) one_le_two).trans_lt ?_
+  refine (add_le_add hg2 h3).trans_lt ?_
+  rwa [ENNReal.add_halves]
 
 end nice
 

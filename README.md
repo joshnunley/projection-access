@@ -4,7 +4,7 @@ Verification companion to Joshua Nunley’s paper. It studies the empirical law 
 
 ## What is proved in Lean
 
-[Theorems.lean](lean/Theorems.lean) states the results on matrix products along sequences of dimensions. [Region.lean](lean/Region.lean) and [Procedure.lean](lean/Procedure.lean) contain the definitions they rest on, namely the prediction problem, both regions of laws, quadratic Wasserstein distance and measurable procedures with a seed. [Seedwise.lean](lean/Seedwise.lean) states confinement for noise-stable procedures, with the stability condition of [Stable.lean](lean/Stable.lean). [Scalar.lean](lean/Scalar.lean) states both directions for adaptive scalar measurements, with the procedures of [Survey.lean](lean/Survey.lean). [Loss.lean](lean/Loss.lean) and [Strict.lean](lean/Strict.lean) state the results on sparse extremes. The score is defined in [Score.lean](lean/Score.lean) and the unrestricted region in [Fits.lean](lean/Fits.lean). No theorem below assumes an unproved result.
+[Theorems.lean](lean/Theorems.lean) states the results on matrix products along sequences of dimensions. [Region.lean](lean/Region.lean) and [Procedure.lean](lean/Procedure.lean) contain the definitions they rest on, namely the prediction problem, both regions of laws, quadratic Wasserstein distance and measurable procedures with a seed. [Seedwise.lean](lean/Seedwise.lean) states confinement for noise-stable procedures, with the stability condition of [Stable.lean](lean/Stable.lean). [Scalar.lean](lean/Scalar.lean) states both directions for adaptive scalar measurements, with the procedures of [Survey.lean](lean/Survey.lean). [Lipschitz.lean](lean/Lipschitz.lean) states the attainment by a Lipschitz and noise-stable procedure. [Loss.lean](lean/Loss.lean) and [Strict.lean](lean/Strict.lean) state the results on sparse extremes. The score is defined in [Score.lean](lean/Score.lean) and the unrestricted region in [Fits.lean](lean/Fits.lean). No theorem below assumes an unproved result.
 
 | Paper | Lean | Status |
 |---|---|---|
@@ -15,10 +15,11 @@ Verification companion to Joshua Nunley’s paper. It studies the empirical law 
 | Theorem 1, confinement for $o(nd)$ adaptive scalar measurements | `scalar_confined`, with the exponential bound in `scalar_upper` | Proved |
 | Theorem 1, attainment by a deterministic procedure with $o(nd)$ scalar measurements | `scalar_attained` | Proved |
 | Theorem 1, confinement for noise-stable procedures, with a seed | `stable_confined` | Proved |
-| Theorem 1, Lipschitz bound and operation count of the algorithm, hence attainment by a stable procedure | | Written proof |
+| Theorem 1, attainment by one deterministic procedure which is $O(d^{-1/2})$-Lipschitz on sets of probability tending to one, noise-stable, and runs with $o(nd)$ scalar measurements | `stable_attained` | Proved |
+| Theorem 1, operation count $O(nd)$ of the algorithm | | Written proof |
 | Theorem 3, limit for the restricted region with coefficient $2\sqrt2/3$ | `restricted_score` | Proved |
 | Theorem 3, limit for unrestricted fits with coefficient 1 | `free_score` | Proved |
-| Theorem 3, sample statements | `sample_score` for the unrestricted maximum, `products_score_upper` and `products_score_lower` for matrix products, `scalar_score_upper` and `scalar_score_lower` for scalar measurements, `stable_score_upper` for stable procedures | Proved, except the lower bound for stable procedures, which needs the Lipschitz bound above |
+| Theorem 3, sample statements | `sample_score` for the unrestricted maximum, `products_score_upper` and `products_score_lower` for matrix products, `scalar_score_upper` and `scalar_score_lower` for scalar measurements, `stable_score_upper` and `stable_score_lower` for stable procedures | Proved |
 | Theorem 3, explicit laws (Proposition 8) and strict inclusion for every $r\ge1$ | `explicit_fit`, `region_strict` | Proved |
 | One schedule (Theorem 7) | | Written proof |
 
@@ -32,10 +33,10 @@ From this directory with Python 3.10+, Bash, Git and Lean via elan installed, ru
 python3 -B verify.py
 ~~~
 
-The script uses the pinned Mathlib cache, compiles 153 project modules in order, checks 330 named axiom reports, audits selected proof dependencies, and runs small deterministic tests. A fresh dependency fetch needs network access. See [verification details](VERIFY.md) for the offline procedure, versions and trust assumptions.
+The script uses the pinned Mathlib cache, compiles 159 project modules in order, checks 342 named axiom reports, audits selected proof dependencies, and runs small deterministic tests. A fresh dependency fetch needs network access. See [verification details](VERIFY.md) for the offline procedure, versions and trust assumptions.
 
 For a quick inspection, [clean.log](evidence/clean.log) contains the replay, including explicit proof paths and negative controls. [Source hashes](evidence/sources.sha256) cover all proof and test inputs. [Record hashes](evidence/records.sha256) cover the source manifest, guides, environment check and saved replay.
 
 The [exact examples](tests/exact.py) use integers and rational numbers. They illustrate what failures the hypotheses rule out. The paper relies on no simulation or fitted constant. There are no external datasets.
 
-Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed the first version of this companion. Claude (Anthropic) formalized the matrix product, noise-stable confinement, scalar measurement and sparse extreme results in Lean (124 of 153 modules), working from written proofs by OpenAI Codex (GPT-6), which also wrote the remaining modules. The exception is the simulation theorem of Zhang and Sun, copied from the [multiclass margins companion](https://github.com/joshnunley/multiclass-margins), for which Claude found and formalized a different proof.
+Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed the first version of this companion. Claude (Anthropic) formalized the matrix product, noise-stable confinement, scalar measurement, Lipschitz attainment and sparse extreme results in Lean (130 of 159 modules), working from written proofs by OpenAI Codex (GPT-6), which also wrote the remaining modules. The exception is the simulation theorem of Zhang and Sun, copied from the [multiclass margins companion](https://github.com/joshnunley/multiclass-margins), for which Claude found and formalized a different proof.

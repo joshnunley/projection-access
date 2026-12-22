@@ -30,6 +30,7 @@ structure Narrow {r m w : ℕ} (p : Plan r m w) where
   dep : ∀ k s x y, (∀ j : Fin (m + 1), j.1 < k / w → x j = y j) → g k (s, x) = g k (s, y)
   lower : ∀ j l, part j l ≠ 0 → l / w ≤ j
   small : ∀ k, r ≤ k % w → p.φ k = 0
+  lip : ∀ k, ∃ K, LipschitzWith K (p.φ k)
 
 namespace Frame
 variable {r m w : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ} (F : Frame r m w S)
@@ -44,6 +45,29 @@ lemma uniform_build : UniformContinuous F.build := by
     (Pi.uniformContinuous_proj _ k).comp uniformContinuous_snd
   have h2 := h1.const_mul' (F.part j k s)
   simpa only [mul_comm] using h2
+
+lemma lipschitz_build : ∃ K, LipschitzWith K F.build := by
+  obtain ⟨L, hL⟩ : ∃ L : (Fin ((m + 1) * w) → ℝ) →L[ℝ] (Fin (m + 1) → Fin r → ℝ),
+      ∀ v, L v = fun (j : Fin (m + 1)) => ∑ k : Fin ((m + 1) * w), v k • F.part j k := by
+    refine ⟨LinearMap.toContinuousLinearMap
+      { toFun := fun v (j : Fin (m + 1)) => ∑ k : Fin ((m + 1) * w), v k • F.part j k
+        map_add' := fun a b => ?_
+        map_smul' := fun c a => ?_ }, fun v => rfl⟩
+    · funext j
+      simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
+    · funext j
+      simp only [Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, Finset.smul_sum]
+  have h2 := L.lipschitz.comp (LipschitzWith.prod_snd (α := unitInterval)
+    (β := Fin ((m + 1) * w) → ℝ))
+  have h3 : LipschitzWith (‖L‖₊ * 1) fun x : Datum ((m + 1) * w) =>
+      fun (j : Fin (m + 1)) => ∑ k : Fin ((m + 1) * w), x.2 k • F.part j k := by
+    have e : (fun x : Datum ((m + 1) * w) => fun (j : Fin (m + 1)) => ∑ k : Fin ((m + 1) * w), x.2 k • F.part j k) =
+        L ∘ Prod.snd := by
+      funext x
+      rw [Function.comp_apply, hL]
+    rw [e]; exact h2
+  exact ⟨_, (LipschitzWith.prod_fst (α := unitInterval)
+    (β := Fin ((m + 1) * w) → ℝ)).prodMk h3⟩
 
 variable (hS : Schedule (m + 1) S) {G : ℕ → Input r (m + 1) → ℝ}
     (h1 : ∀ k, Nice (k / w) (G k))
@@ -102,6 +126,10 @@ noncomputable def narrow (hr : r ≤ w) : Narrow (F.plan hS h1 h2 h3 h4 h5) wher
     change (fun x => G k (F.build x)) = 0
     rw [h4 k (Or.inl (F.small k hk))]
     rfl
+  lip k := by
+    obtain ⟨K, hK⟩ := (h1 k).lip
+    obtain ⟨K', hK'⟩ := F.lipschitz_build
+    exact ⟨_, hK.comp hK'⟩
 
 include hS in
 /-- Plans whose target law is close to the output law of a frame. -/
