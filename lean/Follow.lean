@@ -449,9 +449,10 @@ theorem output_near : Tendsto (fun t => (n t : ℝ)⁻¹ * ∑ a,
     refine h2.congr (Eventually.of_forall fun t => ?_)
     funext a
     rw [Finset.sum_apply, Pi.sub_apply, Finset.sum_apply, row, Finset.sum_apply,
-      ← Finset.sum_range fun k => (((ξ t k).2 a + u * p.φ k (data (ω t) (ξ t) a)) • p.c k) s,
-      ← Finset.sum_sub_distrib]
+      Finset.sum_range, Finset.sum_range, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
+    have hk : (data (K := (m + 1) * w) (ω t) (ξ t) a).2 k = (ξ t k).2 a := rfl
+    rw [hk]
     by_cases hA : p.Active k
     · rw [if_pos hA]
       simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply, smul_eq_mul]
