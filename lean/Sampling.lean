@@ -65,7 +65,26 @@ theorem scalar_score_upper (hu : 0 < u) {η : ℝ} (hη : 0 < η) :
   have h3 := score_near hp.1 hp.2.le (by positivity) h (not_le.1 h2)
   linarith
 
+/-- **Theorem 3, samples, lower bound for scalar measurements.** For small fixed `p`,
+deterministic procedures which use `o(nd)` scalar linear measurements reach the score
+`u + (2√2/3 - η) √(p log (1/p))` with probability tending to one. -/
+theorem scalar_score_lower (u : ℝ) {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ p : ℝ in 𝓝[>] 0, ∀ {n d : ℕ → ℕ}, Growing n d u → (∀ j, 1 ≤ d j) →
+      ∃ (k : ℕ → ℕ) (S : ∀ j, Multi.Survey Unit (n j) (d j) 1),
+        Tendsto (fun j => (k j : ℝ) / (n j * d j)) atTop (𝓝 0) ∧
+        Tendsto (fun j => gmat (Fin (n j)) (Fin (d j))
+          {X | score p (rowLaw (X * (S j).output (k j) () X)) <
+            u + (2 * √2 / 3 - η) * gain p}) atTop (𝓝 0) := by
+  filter_upwards [products_score_lower u hη] with p h n d hg hd
+  obtain ⟨m, P, h1⟩ := h hg hd
+  choose S hS using fun j => Multi.survey_exists (P j) m
+  refine ⟨fun j => m * (n j * 1 + d j * 1), S, questions_small hg m 1, h1.congr fun j => ?_⟩
+  congr 1
+  ext X
+  simp only [Set.mem_ofPred_eq, Procedure.fitted, hS j]
+
 end Access
 
 #print axioms Access.stable_score_upper
 #print axioms Access.scalar_score_upper
+#print axioms Access.scalar_score_lower

@@ -230,7 +230,46 @@ theorem scalar_confined {r : ℕ} {u : ℝ} (hu : 0 < u) {n d : ℕ → ℕ} (h 
   exact (h1 (n j) (d j) (k j) (h.pos j) ((le_max_left _ _).trans h2.1) h2.2
     (by rw [mul_assoc]; exact h3) (Ω j) (μ j) (S j)).trans (ENNReal.ofReal_le_ofReal h4)
 
+/-- A fixed number of rounds of products with a fixed number of columns uses `o(nd)` scalar
+measurements. -/
+lemma questions_small {u : ℝ} {n d : ℕ → ℕ} (h : Growing n d u) (m r : ℕ) :
+    Tendsto (fun j => ((m * (n j * r + d j * r) : ℕ) : ℝ) / (n j * d j)) atTop (𝓝 0) := by
+  have hu : 0 ≤ u := ge_of_tendsto h.ratio (Eventually.of_forall fun _ => Real.sqrt_nonneg _)
+  have h0 : Tendsto (fun j => m * r * ((u + 1) ^ 2 + 1) / (d j : ℝ)) atTop (𝓝 0) :=
+    (tendsto_const_div_atTop_nhds_zero_nat _).comp h.large
+  refine squeeze_zero' (Eventually.of_forall fun j => by positivity) ?_ h0
+  filter_upwards [h.ratio.eventually (ge_mem_nhds (lt_add_one u)),
+    h.large.eventually_ge_atTop 1] with j h1 h2
+  have dp : (0 : ℝ) < d j := by exact_mod_cast h2
+  have np : (0 : ℝ) < n j := by exact_mod_cast h.pos j
+  have h3 : (d j : ℝ) ≤ (u + 1) ^ 2 * n j := by
+    have h4 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
+    rwa [Real.sq_sqrt (by positivity), div_le_iff₀ np] at h4
+  rw [div_le_div_iff₀ (mul_pos np dp) dp]
+  push_cast
+  have h5 : (n j : ℝ) + d j ≤ ((u + 1) ^ 2 + 1) * n j := by linarith
+  have h6 := mul_le_mul_of_nonneg_left h5
+    (by positivity : (0 : ℝ) ≤ m * r * d j)
+  nlinarith only [h6]
+
+/-- **Theorem 1, attainment with scalar measurements.** Every law of the region is fitted to any
+fixed accuracy, with probability tending to one, by deterministic procedures which use `o(nd)`
+scalar linear measurements. -/
+theorem scalar_attained {r : ℕ} {u : ℝ} {n d : ℕ → ℕ} (h : Growing n d u) (hr : ∀ j, r ≤ d j)
+    {ν : Measure (Fin r → ℝ)} (hν : ν ∈ region r u) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (k : ℕ → ℕ) (S : ∀ j, Multi.Survey Unit (n j) (d j) r),
+      Tendsto (fun j => (k j : ℝ) / (n j * d j)) atTop (𝓝 0) ∧
+      Tendsto (fun j => gmat (Fin (n j)) (Fin (d j))
+        {X | ENNReal.ofReal ε ≤ W2 (rowLaw (X * (S j).output (k j) () X)) ν}) atTop (𝓝 0) := by
+  obtain ⟨m, P, h1⟩ := products_attained h hr hν hε
+  choose S hS using fun j => Multi.survey_exists (P j) m
+  refine ⟨fun j => m * (n j * r + d j * r), S, questions_small h m r, h1.congr fun j => ?_⟩
+  congr 1
+  ext X
+  simp only [Set.mem_ofPred_eq, Procedure.fitted, hS j]
+
 end Access
 
 #print axioms Access.scalar_upper
 #print axioms Access.scalar_confined
+#print axioms Access.scalar_attained
