@@ -1,4 +1,4 @@
-Digest inventory matches evidence/sources.sha256 111
+Digest inventory matches evidence/sources.sha256 143
 Schedule passed. Singular noncommuting increments, delay, total and round controls.
 Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
 Overlap passed. 29514 signed second choices and 135 exact exponential moments.
@@ -325,6 +325,136 @@ Checking Strict.lean
 'Access.free_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.sample_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.region_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Axes.lean
+'Access.Axes.exists_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nodes.lean
+'Access.Grove.pi_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Foliage.lean
+'Access.Grove.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.leaves_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shadow.lean
+'Access.Grove.exists_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shade.lean
+'Access.Grove.leak_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.leak_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.leak_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cuts.lean
+'Access.Grove.sketch_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.sketch_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Energy.lean
+'Access.Grove.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Raster.lean
+'Access.Grove.keep_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Thicket.lean
+'Access.Grove.clash_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.last_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branching.lean
+'Access.Grove.track_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Smooth.lean
+'Access.Exposure.integral_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.fourth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Influence.lean
+'Access.Exposure.average_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.turn_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Exposure.influence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stable.lean
+'Access.Grove.blend_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Grove.stable_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hull.lean
+'Access.Hull.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.resid_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.energy_semi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.continuous_resid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fields.lean
+'Access.Hull.map_rmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.integral_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.integral_dot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.concentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gibbs.lean
+'Access.Gibbs.rep_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.rep_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.prod_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stride.lean
+'Access.Hull.log_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.pr_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.added_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positive.lean
+'Access.Gibbs.mean_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.update_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.centre_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positivity.lean
+'Access.Gibbs.secant_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.level_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.free_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.girth_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.scatter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.gap_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.gap_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cone.lean
+'Access.Gibbs.not_all_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gibbs.overlaps_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Common.lean
+'Access.Hull.cont_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.smooth_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.smooth_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Absorb.lean
+'Access.Hull.integral_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.frames_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Alignment.lean
+'Access.Hull.inf_le_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Hull.common_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Twin.lean
+'Access.cells_near_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Canopy.lean
+'Access.Canopy.agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Canopy.coef_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Canopy.lift_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Canopy.coef_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Canopy.law_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Canopy.lln' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lift.lean
+'Access.Lift.gram_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Lift.relift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Lift.opn_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Lift.sqn_mul_opn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Timber.lean
+'Access.Timber.sum_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Timber.node_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arbor.lean
+'Access.Arbor.cell_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Arbor.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gauge.lean
+'Access.Gauge.gmat_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gauge.good_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gauge.dev_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Gauge.dev_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Steady.lean
+'Access.Steady.compare_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Steady.compare_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Steady.test_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Steady.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Summit.lean
+'Access.Summit.stable_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Summit.stable_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seedwise.lean
+'Access.stable_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
 BEGIN ROUTES
 Access.Design.predictable reaches 54 project constants including itself
     Access.Design.predictable -> Access.Design.seed
@@ -453,11 +583,19 @@ Access.region_strict reaches 1473 project constants including itself
     Access.region_strict -> Access.region_upper
     Access.region_strict -> Access.explicit_fit
     NO ROUTE to Access.Rotation.interpolation
+Access.stable_confined reaches 1244 project constants including itself
+    Access.stable_confined -> Access.Summit.stable_core
+    Access.stable_confined -> Access.Summit.stable_core -> Access.Steady.finish
+    Access.stable_confined -> Access.Summit.stable_core -> Access.cells_near_two
+    Access.stable_confined -> Access.Summit.stable_core -> Access.Grove.stable_tree
+    Access.stable_confined -> Access.Summit.stable_core -> Access.Hull.common_rotation
+    NO ROUTE to Access.Rotation.interpolation
+    NO ROUTE to Access.products_upper
 Proof dependency routes passed.
 END ROUTES
-PASS 101 modules and 208 named standard-only reports.
+PASS 133 modules and 306 named standard-only reports.
 END LEAN
-PASS 101 modules and 208 named standard-only reports.
+PASS 133 modules and 306 named standard-only reports.
 Rejected forbidden dependency, renamed, missing and duplicated reports.
-Digest inventory matches evidence/sources.sha256 111
+Digest inventory matches evidence/sources.sha256 143
 Fresh Lean and exact checks passed.
