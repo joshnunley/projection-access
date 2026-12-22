@@ -112,3 +112,13 @@ Branching.lean
 Smooth.lean
 Influence.lean
 Stable.lean
+Hull.lean
+Fields.lean
+Gibbs.lean
+Stride.lean
+Positive.lean
+Positivity.lean
+Cone.lean
+Common.lean
+Absorb.lean
+Alignment.lean
