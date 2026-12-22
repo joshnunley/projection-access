@@ -27,13 +27,13 @@ lemma sum_skip {E : Type*} [AddCommMonoid E] {w n : ℕ} {g : ℕ → E} (h : �
 theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
     {D : Input r (m + 1) → Fin r → ℝ} (hS : Schedule (m + 1) S)
     (hD : Delayed (m + 1) S (1 - S 1) D) :
-    ∃ (w : ℕ) (F : Frame r m w S), D =ᵐ[inputs (m + 1) S]
+    ∃ (w : ℕ) (_ : r ≤ w) (F : Frame r m w S), D =ᵐ[inputs (m + 1) S]
       fun p => ∑ k ∈ Finset.range ((m + 1) * w), F.ψ k p • F.coeff k := by
   classical
-  obtain ⟨W, R, hR0, hR⟩ := schedule_rows hS
-  obtain ⟨w, hw⟩ : ∃ w, w = r + W + 1 := ⟨_, rfl⟩
+  obtain ⟨R, hR0, hR⟩ := schedule_rows hS
+  obtain ⟨w, hw⟩ : ∃ w, w = r + r + 1 := ⟨_, rfl⟩
   have hw0 : 0 < w := by omega
-  obtain ⟨hgram, hpart⟩ := block_rows hS (by omega : W ≤ w) hw0 hR0 hR
+  obtain ⟨hgram, hpart⟩ := block_rows hS (by omega : r ≤ w) hw0 hR0 hR
   obtain ⟨L, hLd⟩ : ∃ L : ℕ → Fin r → ℝ, L = fun i => R (i / w) (i % w) := ⟨_, rfl⟩
   have hgram' : ∀ j ≤ m, ∑ i ∈ Finset.Ico (j * w) ((j + 1) * w), vecMulVec (L i) (L i) =
       S (j + 1) - S j := by rw [hLd]; exact hgram
@@ -41,10 +41,10 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
   obtain ⟨n, hn⟩ : ∃ n, n = m * w := ⟨_, rfl⟩
   have hN : (m + 1) * w = w + n := by rw [hn]; ring
   rw [← hn] at ha1 ha2 ha3
-  obtain ⟨a, ha⟩ : ∃ a : ℕ → Lp ℝ 2 (inputs (m + 1) S), a = fun i => if i < n then a₀ i else 0 :=
-    ⟨_, rfl⟩
-  have haa : ∀ i < n, a i = a₀ i := fun i hi => by rw [ha]; exact if_pos hi
-  obtain ⟨b, hb1, hb2, hb3, hb4, hb5⟩ := chrono a
+  obtain ⟨a, ha⟩ : ∃ a : ℕ → Lp ℝ 2 (inputs (m + 1) S), 
+      a = fun i => if i < n ∧ L (w + i) ≠ 0 then a₀ i else 0 := ⟨_, rfl⟩
+  have haa : ∀ i < n, L (w + i) ≠ 0 → a i = a₀ i := fun i hi h => by rw [ha]; exact if_pos ⟨hi, h⟩
+  obtain ⟨b, hb1, hb2, hb3, hb4, hb0, hb5⟩ := chrono a
   have hb6 : ∀ i < n, a i = ∑ k ∈ Finset.range n, ⟪b k, a i⟫_ℝ • b k := by
     intro i hi
     rw [← Finset.sum_subset (Finset.range_mono (Nat.succ_le_of_lt hi)) fun k _ hk => ?_]
@@ -54,11 +54,11 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
     intro k
     refine (Submodule.span_le.2 (Set.image_subset_iff.2 fun i hi => ?_)) (hb3 k)
     change a i ∈ lpMeas ℝ ℝ (before r (m + 1) ((w + k) / w)) 2 (inputs (m + 1) S)
-    by_cases h : i < n
-    · rw [haa i h]
+    by_cases h : i < n ∧ L (w + i) ≠ 0
+    · rw [haa i h.1 h.2]
       exact mem_lpMeas_iff_aestronglyMeasurable.2 (AEStronglyMeasurable.mono
         (before_mono r (m + 1) (Nat.div_le_div_right (Nat.add_le_add_left hi w)))
-        (mem_lpMeas_iff_aestronglyMeasurable.1 (ha1 i h)))
+        (mem_lpMeas_iff_aestronglyMeasurable.1 (ha1 i h.1)))
     · have : a i = 0 := by rw [ha]; exact if_neg h
       rw [this]; exact Submodule.zero_mem _
   obtain ⟨B, hB⟩ : ∃ B : ℕ → Lp ℝ 2 (inputs (m + 1) S), B = fun k => if w ≤ k then b (k - w) else 0 :=
@@ -110,7 +110,7 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
     fun k i h h' => by rw [hO]; exact (if_neg (not_lt.2 h)).trans (if_pos h')
   have hO3 : ∀ k i, w ≤ i → w ≤ k → O k i = ⟪b (k - w), a (i - w)⟫_ℝ :=
     fun k i h h' => by rw [hO]; exact (if_neg (not_lt.2 h)).trans (if_neg (not_lt.2 h'))
-  have hL0 : ∀ i < w, L i ≠ 0 → i < W := by
+  have hL0 : ∀ i < w, L i ≠ 0 → i < r := by
     intro i hi h
     by_contra h'
     refine h ?_
@@ -153,7 +153,8 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
             rw [hO2 _ _ h1 (Finset.mem_range.1 hk), hO2 _ _ h4 (Finset.mem_range.1 hk)]
         have h6 : ∑ k ∈ Finset.range n, O (w + k) i * O (w + k) i' =
             ⟪a₀ (i - w), a₀ (i' - w)⟫_ℝ := by
-          rw [← haa _ (by omega), ← haa _ (by omega)]
+          rw [← haa _ (by omega) (by rwa [Nat.add_sub_cancel' h1]),
+            ← haa _ (by omega) (by rwa [Nat.add_sub_cancel' h4])]
           conv_rhs => rw [hb6 (i - w) (by omega)]
           rw [sum_inner]
           refine Finset.sum_congr rfl fun k _ => ?_
@@ -177,9 +178,17 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
     · rw [← hB1 k hk, h, inner_zero_left]
     · by_contra h
       exact h1 (hb4 _ _ (by omega))
-  refine ⟨w, ⟨L, O, ψ, hw0, hgram', ortho, hψ1, fun k => (memLp_congr_ae (hψ2 k)).2 (Lp.memLp _),
-    fun k hk => hψ3 k (hB2 k hk), fun k i h1 h2 => ?_, fun k i h1 h2 => ?_,
+  refine ⟨w, by omega, ⟨L, O, ψ, hw0, hgram', ortho, hψ1, fun k => (memLp_congr_ae (hψ2 k)).2 (Lp.memLp _),
+    fun k hk => hψ3 k (hB2 k hk), fun k hk => hψ3 k ?_, fun k i h1 h2 => ?_, fun k i h1 h2 => ?_,
     fun k l h => by rw [hin, hBo k l h], fun k => ?_⟩, ?_⟩
+  · rcases lt_or_ge k w with h | h
+    · exact hB2 k h
+    · rw [hB1 k h]
+      refine hb0 _ ?_
+      rw [ha]
+      refine if_neg fun h' => h'.2 ?_
+      rw [Nat.add_sub_cancel' h, hLd]
+      exact hR0 _ _ hk
   · rcases used k i h1 h2 with h | h
     · rw [Nat.div_eq_of_lt h]; exact Nat.zero_le _
     · exact Nat.div_le_div_right h.2.2
@@ -203,13 +212,17 @@ theorem frame_exists {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ}
             ∑ k ∈ Finset.range n, (⟪b k, a i⟫_ℝ * L (w + i) c) • B (w + k) := by
           intro i hi
           have hi' := Finset.mem_range.1 hi
-          rw [← haa i hi']
+          have h4 : form (L (w + i)) (WithLp.toLp 2 (Pi.single c 1)) = L (w + i) c :=
+            (show _ = Pi.single c 1 ⬝ᵥ L (w + i) from rfl).trans (single_one_dotProduct _ _)
+          rw [h4]
+          by_cases h5 : L (w + i) = 0
+          · rw [h5, Pi.zero_apply, zero_smul]
+            exact (Finset.sum_eq_zero fun k _ => by rw [mul_zero, zero_smul]).symm
+          rw [← haa i hi' h5]
           conv_lhs => rw [hb6 i hi']
           rw [Finset.smul_sum]
           refine Finset.sum_congr rfl fun k _ => ?_
-          have h4 : form (L (w + i)) (WithLp.toLp 2 (Pi.single c 1)) = L (w + i) c :=
-            (show _ = Pi.single c 1 ⬝ᵥ L (w + i) from rfl).trans (single_one_dotProduct _ _)
-          rw [hB1 _ (Nat.le_add_right _ _), Nat.add_sub_cancel_left, smul_smul, h4, mul_comm]
+          rw [hB1 _ (Nat.le_add_right _ _), Nat.add_sub_cancel_left, smul_smul, mul_comm]
         rw [Finset.sum_congr rfl h3, Finset.sum_comm]
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [← Finset.sum_smul]

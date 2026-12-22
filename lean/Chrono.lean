@@ -15,7 +15,7 @@ namespace Access
 theorem chrono {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (a : ℕ → H) :
     ∃ b : ℕ → H, (∀ k, b k = 0 ∨ ‖b k‖ = 1) ∧ (∀ k l, k ≠ l → ⟪b k, b l⟫_ℝ = 0) ∧
       (∀ k, b k ∈ Submodule.span ℝ (a '' Set.Iic k)) ∧ (∀ k i, i < k → ⟪b k, a i⟫_ℝ = 0) ∧
-      ∀ i, a i = ∑ k ∈ Finset.range (i + 1), ⟪b k, a i⟫_ℝ • b k := by
+      (∀ k, a k = 0 → b k = 0) ∧ ∀ i, a i = ∑ k ∈ Finset.range (i + 1), ⟪b k, a i⟫_ℝ • b k := by
   let g := InnerProductSpace.gramSchmidt ℝ a
   have h0 : ∀ k i, i < k → ⟪g k, a i⟫_ℝ = 0 :=
     fun k i h => InnerProductSpace.gramSchmidt_inv_triangular ℝ a h
@@ -25,7 +25,7 @@ theorem chrono {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (a :
     congr 1
     ring
   refine ⟨fun k => ‖g k‖⁻¹ • g k, fun k => ?_, fun k l h => ?_, fun k => ?_, fun k i h => ?_,
-    fun i => ?_⟩
+    fun k h => ?_, fun i => ?_⟩
   · by_cases h : g k = 0
     · left; simp [h]
     · right
@@ -34,6 +34,12 @@ theorem chrono {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (a :
       InnerProductSpace.gramSchmidt_orthogonal ℝ a h, mul_zero, mul_zero]
   · exact Submodule.smul_mem _ _ (InnerProductSpace.gramSchmidt_mem_span ℝ a le_rfl)
   · rw [real_inner_smul_left, h0 k i h, mul_zero]
+  · have h2 : g k = 0 := by
+      change InnerProductSpace.gramSchmidt ℝ a k = 0
+      rw [InnerProductSpace.gramSchmidt_def, h]
+      simp
+    change ‖g k‖⁻¹ • g k = 0
+    rw [h2, smul_zero]
   · simp only [h1]
     have h2 := InnerProductSpace.gramSchmidt_def'' ℝ a i
     rw [Finset.sum_range_succ, ← Nat.Iio_eq_range, add_comm]

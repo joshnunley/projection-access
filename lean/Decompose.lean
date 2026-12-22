@@ -96,35 +96,32 @@ lemma before_mono (r J : ℕ) : Monotone (before r J) := by
   rw [e, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono hf.comap_le
 
-/-- Rows for the increments of a schedule, with a common number per block. -/
+/-- A positive semidefinite matrix is the sum of the squares of as many rows as its size. -/
+lemma square_rows {r : ℕ} {A : Matrix (Fin r) (Fin r) ℝ} (hA : A.PosSemidef) :
+    ∃ v : Fin r → Fin r → ℝ, ∑ i, vecMulVec (v i) (v i) = A := by
+  open scoped MatrixOrder ComplexOrder in
+  obtain ⟨B, hB⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  refine ⟨fun i => B i, ?_⟩
+  ext s t
+  rw [hB, Matrix.sum_apply, star_eq_conjTranspose, Matrix.mul_apply]
+  exact Finset.sum_congr rfl fun i _ => by simp [vecMulVec_apply]
+
+/-- Rows for the increments of a schedule, at most `r` per block. -/
 lemma schedule_rows {r m : ℕ} {S : ℕ → Matrix (Fin r) (Fin r) ℝ} (hS : Schedule (m + 1) S) :
-    ∃ (W : ℕ) (R : ℕ → ℕ → Fin r → ℝ), (∀ j i, W ≤ i → R j i = 0) ∧
-      ∀ j ≤ m, ∑ i ∈ Finset.range W, vecMulVec (R j i) (R j i) = S (j + 1) - S j := by
-  have h1 : ∀ j, ∃ (k : ℕ) (v : ℕ → Fin r → ℝ), (∀ i, k ≤ i → v i = 0) ∧
-      (j ≤ m → ∑ i ∈ Finset.range k, vecMulVec (v i) (v i) = S (j + 1) - S j) := by
+    ∃ R : ℕ → ℕ → Fin r → ℝ, (∀ j i, r ≤ i → R j i = 0) ∧
+      ∀ j ≤ m, ∑ i ∈ Finset.range r, vecMulVec (R j i) (R j i) = S (j + 1) - S j := by
+  have h1 : ∀ j, ∃ v : ℕ → Fin r → ℝ, (∀ i, r ≤ i → v i = 0) ∧
+      (j ≤ m → ∑ i ∈ Finset.range r, vecMulVec (v i) (v i) = S (j + 1) - S j) := by
     intro j
     by_cases hj : j ≤ m
-    · obtain ⟨k, v, hv⟩ := posSemidef_iff_eq_sum_vecMulVec.1 (hS.mono j (Nat.lt_succ_of_le hj))
-      refine ⟨k, fun i => if h : i < k then v ⟨i, h⟩ else 0, fun i hi => dif_neg (not_lt.2 hi),
+    · obtain ⟨v, hv⟩ := square_rows (hS.mono j (Nat.lt_succ_of_le hj))
+      refine ⟨fun i => if h : i < r then v ⟨i, h⟩ else 0, fun i hi => dif_neg (not_lt.2 hi),
         fun _ => ?_⟩
-      rw [hv, Finset.sum_range]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [i.2, dif_pos, star_trivial]
-    · exact ⟨0, fun _ => 0, fun _ _ => rfl, fun h => absurd h hj⟩
-  choose k v h2 h3 using h1
-  refine ⟨∑ j ∈ Finset.range (m + 1), k j, fun j i => if j ≤ m then v j i else 0,
-    fun j i hi => ?_, fun j hj => ?_⟩
-  · change (if j ≤ m then v j i else 0) = 0
-    split_ifs with hj
-    · exact h2 j i ((Finset.single_le_sum (fun _ _ => Nat.zero_le _)
-        (Finset.mem_range.2 (Nat.lt_succ_of_le hj))).trans hi)
-    · rfl
-  · simp only [if_pos hj]
-    rw [← h3 j hj]
-    refine (Finset.sum_subset (Finset.range_mono (Finset.single_le_sum
-      (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le hj)))) fun i _ hi => ?_).symm
-    rw [h2 j i (not_lt.1 fun h => hi (Finset.mem_range.2 h))]
-    ext; simp [vecMulVec_apply]
+      rw [← hv, Finset.sum_range]
+      exact Finset.sum_congr rfl fun i _ => by simp only [i.2, dif_pos]
+    · exact ⟨fun _ => 0, fun _ _ => rfl, fun h => absurd h hj⟩
+  choose v h2 h3 using h1
+  exact ⟨v, h2, h3⟩
 
 end Access
 

@@ -1,6 +1,6 @@
 import Reach
 
-/-! Orthonormal functions of the row data can be replaced by bounded uniformly continuous ones
+/-! Orthonormal functions of the seed and the increments can be replaced by bounded uniformly continuous ones
 of the same arguments, still orthonormal and as close as desired. -/
 
 open MeasureTheory ProbabilityTheory Matrix Filter Topology
@@ -153,41 +153,43 @@ theorem approx_frame {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H
         have : (0 : ℝ) ≤ N := Nat.cast_nonneg N
         nlinarith
 
-/-- A bounded uniformly continuous function of the seed and of the coordinates in `P`. -/
-structure Nice {K : ℕ} (P : Fin K → Prop) (g : Datum K → ℝ) : Prop where
+/-- A bounded uniformly continuous function of the seed and of the first `t` increments. -/
+structure Nice {r J : ℕ} (t : ℕ) (g : Input r J → ℝ) : Prop where
   cont : UniformContinuous g
   bdd : ∃ M, ∀ x, |g x| ≤ M
-  dep : ∀ s x y, (∀ l, P l → x l = y l) → g (s, x) = g (s, y)
+  dep : ∀ s x y, (∀ j : Fin J, j.1 < t → x j = y j) → g (s, x) = g (s, y)
 
 section nice
-variable {K : ℕ} {P : Fin K → Prop}
+variable {r J t : ℕ}
 
-lemma nice_zero : Nice P (fun _ : Datum K => (0 : ℝ)) :=
+lemma nice_zero : Nice t (fun _ : Input r J => (0 : ℝ)) :=
   ⟨uniformContinuous_const, ⟨0, by simp⟩, fun _ _ _ _ => rfl⟩
 
-lemma Nice.add {g h : Datum K → ℝ} (hg : Nice P g) (hh : Nice P h) :
-    Nice P fun x => g x + h x := by
+lemma Nice.add {g h : Input r J → ℝ} (hg : Nice t g) (hh : Nice t h) :
+    Nice t fun x => g x + h x := by
   obtain ⟨M, hM⟩ := hg.bdd
   obtain ⟨M', hM'⟩ := hh.bdd
   exact ⟨hg.cont.add hh.cont, ⟨M + M', fun x => (abs_add_le _ _).trans (add_le_add (hM x) (hM' x))⟩,
     fun s x y h => by rw [hg.dep s x y h, hh.dep s x y h]⟩
 
-lemma Nice.smul {g : Datum K → ℝ} (hg : Nice P g) (c : ℝ) : Nice P fun x => c * g x := by
+lemma Nice.smul {g : Input r J → ℝ} (hg : Nice t g) (c : ℝ) : Nice t fun x => c * g x := by
   obtain ⟨M, hM⟩ := hg.bdd
   refine ⟨hg.cont.const_mul' c, ⟨|c| * M, fun x => ?_⟩, fun s x y h => by rw [hg.dep s x y h]⟩
   rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hM x) (abs_nonneg _)
 
-lemma Nice.mono {P' : Fin K → Prop} (hP : ∀ l, P l → P' l) {g : Datum K → ℝ} (hg : Nice P g) :
-    Nice P' g := ⟨hg.cont, hg.bdd, fun s x y h => hg.dep s x y fun l hl => h l (hP l hl)⟩
+lemma Nice.mono {t' : ℕ} (ht : t ≤ t') {g : Input r J → ℝ} (hg : Nice t g) :
+    Nice t' g := ⟨hg.cont, hg.bdd, fun s x y h => hg.dep s x y fun j hj => h j (hj.trans_le ht)⟩
 
-lemma Nice.memLp {g : Datum K → ℝ} (hg : Nice P g) : MemLp g 2 (datum K) := by
+variable (ρ : Measure (Input r J)) [IsProbabilityMeasure ρ]
+
+lemma Nice.memLp {g : Input r J → ℝ} (hg : Nice t g) : MemLp g 2 ρ := by
   obtain ⟨M, hM⟩ := hg.bdd
   exact MemLp.of_bound hg.cont.continuous.aestronglyMeasurable M
     (Eventually.of_forall fun x => by simpa using hM x)
 
 /-- Classes of such functions. -/
-noncomputable def niceSpace (P : Fin K → Prop) : Submodule ℝ (Lp ℝ 2 (datum K)) where
-  carrier := {F | ∃ g, Nice P g ∧ F =ᵐ[datum K] g}
+noncomputable def niceSpace (t : ℕ) : Submodule ℝ (Lp ℝ 2 ρ) where
+  carrier := {F | ∃ g, Nice t g ∧ F =ᵐ[ρ] g}
   zero_mem' := ⟨_, nice_zero, Lp.coeFn_zero _ _ _⟩
   add_mem' := by
     rintro F G ⟨f, hf, h1⟩ ⟨g, hg, h2⟩
@@ -200,52 +202,51 @@ noncomputable def niceSpace (P : Fin K → Prop) : Submodule ℝ (Lp ℝ 2 (datu
     filter_upwards [Lp.coeFn_smul c F, h1] with x a b
     rw [a, Pi.smul_apply, b, smul_eq_mul]
 
-lemma niceSpace_mono {P' : Fin K → Prop} (hP : ∀ l, P l → P' l) : niceSpace P ≤ niceSpace P' := by
-  rintro F ⟨g, hg, h⟩
-  exact ⟨g, hg.mono hP, h⟩
+omit [IsProbabilityMeasure ρ] in
+lemma niceSpace_mono : Monotone (niceSpace ρ) := by
+  rintro t t' h F ⟨g, hg, h'⟩
+  exact ⟨g, hg.mono h, h'⟩
 
-lemma compact_approx (ρ : Measure (Datum K)) [IsProbabilityMeasure ρ] {ψ : Datum K → ℝ}
-    (h : MemLp ψ 2 ρ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ g : Datum K → ℝ, HasCompactSupport g ∧ eLpNorm (ψ - g) 2 ρ ≤ ε ∧ Continuous g := by
+lemma compact_approx {ψ : Input r J → ℝ} (h : MemLp ψ 2 ρ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ g : Input r J → ℝ, HasCompactSupport g ∧ eLpNorm (ψ - g) 2 ρ ≤ ε ∧ Continuous g := by
   have hreg : ρ.Regular := inferInstance
   obtain ⟨g, h1, h2, h3, -⟩ := h.exists_hasCompactSupport_eLpNorm_sub_le ENNReal.ofNat_ne_top hε
   exact ⟨g, h1, h2, h3⟩
 
-/-- Square integrable functions of the seed and of the coordinates in `P` are limits of
+/-- Square integrable functions of the seed and of the first increments are limits of
 bounded uniformly continuous ones. -/
-theorem nice_dense {ψ : Datum K → ℝ} (hψ : MemLp ψ 2 (datum K))
-    (hdep : ∀ s x y, (∀ l, P l → x l = y l) → ψ (s, x) = ψ (s, y)) (hm : Measurable ψ) :
-    hψ.toLp ψ ∈ closure (niceSpace P : Set (Lp ℝ 2 (datum K))) := by
-  classical
-  let mask : Datum K → Datum K := fun x => (x.1, fun l => if P l then x.2 l else 0)
+theorem nice_dense {ψ : Input r J → ℝ} (hψ : MemLp ψ 2 ρ)
+    (hdep : ∀ s x y, (∀ j : Fin J, j.1 < t → x j = y j) → ψ (s, x) = ψ (s, y))
+    (hm : Measurable ψ) : hψ.toLp ψ ∈ closure (niceSpace ρ t : Set (Lp ℝ 2 ρ)) := by
+  let mask : Input r J → Input r J := fun x => (x.1, fun j => if j.1 < t then x.2 j else 0)
   have hmu : UniformContinuous mask := by
-    refine uniformContinuous_fst.prodMk (uniformContinuous_pi.2 fun l => ?_)
-    by_cases h : P l
+    refine uniformContinuous_fst.prodMk (uniformContinuous_pi.2 fun j => ?_)
+    by_cases h : j.1 < t
     · simp only [if_pos h]
-      exact (Pi.uniformContinuous_proj _ l).comp uniformContinuous_snd
+      exact (Pi.uniformContinuous_proj _ j).comp uniformContinuous_snd
     · simp only [if_neg h]; exact uniformContinuous_const
   have hmm : Measurable mask := hmu.continuous.measurable
   have e : ψ ∘ mask = ψ := by
     funext x
-    exact hdep _ _ _ fun l hl => by simp [hl]
-  have hρ : IsProbabilityMeasure ((datum K).map mask) :=
+    exact hdep _ _ _ fun j hj => by simp [hj]
+  have hρ : IsProbabilityMeasure (ρ.map mask) :=
     Measure.isProbabilityMeasure_map hmm.aemeasurable
-  have h1 : MemLp ψ 2 ((datum K).map mask) := by
+  have h1 : MemLp ψ 2 (ρ.map mask) := by
     rw [memLp_map_measure_iff hm.aestronglyMeasurable hmm.aemeasurable, e]; exact hψ
   refine EMetric.mem_closure_iff.2 fun ε hε => ?_
   obtain ⟨ε', hε', hlt⟩ := exists_between hε
-  obtain ⟨g, hg1, hg2, hg3⟩ := compact_approx ((datum K).map mask) h1 hε'.ne'
-  have hn : Nice P (g ∘ mask) := by
+  obtain ⟨g, hg1, hg2, hg3⟩ := compact_approx (ρ.map mask) h1 hε'.ne'
+  have hn : Nice t (g ∘ mask) := by
     refine ⟨(hg1.uniformContinuous_of_continuous hg3).comp hmu, ?_, fun s x y h => ?_⟩
     · obtain ⟨C, hC⟩ := hg1.exists_bound_of_continuous hg3
       exact ⟨C, fun x => by simpa using hC (mask x)⟩
     · simp only [Function.comp_apply, mask]
       congr 2
-      funext l
-      split_ifs with hl
-      · exact h l hl
+      funext j
+      split_ifs with hj
+      · exact h j hj
       · rfl
-  refine ⟨hn.memLp.toLp _, ⟨_, hn, hn.memLp.coeFn_toLp⟩, ?_⟩
+  refine ⟨(hn.memLp ρ).toLp _, ⟨_, hn, (hn.memLp ρ).coeFn_toLp⟩, ?_⟩
   rw [Lp.edist_toLp_toLp]
   have h2 : ψ - g ∘ mask = (ψ - g) ∘ mask := by
     funext x

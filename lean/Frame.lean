@@ -52,6 +52,7 @@ structure Frame (r m w : ℕ) (S : ℕ → Matrix (Fin r) (Fin r) ℝ) where
   meas : ∀ k, Measurable[before r (m + 1) (k / w)] (ψ k)
   mem : ∀ k, MemLp (ψ k) 2 (inputs (m + 1) S)
   first : ∀ k < w, ψ k = 0
+  small : ∀ k, r ≤ k % w → ψ k = 0
   lower : ∀ k i, O k i ≠ 0 → L i ≠ 0 → k / w ≤ i / w
   used : ∀ k i, O k i ≠ 0 → L i ≠ 0 → k < w ∨ ψ k ≠ 0
   orth : ∀ k l, k ≠ l → ∫ x, ψ k x * ψ l x ∂(inputs (m + 1) S) = 0
@@ -185,30 +186,25 @@ theorem build_law (hS : Schedule (m + 1) S) :
   rw [h5, datum, ← Measure.map_prod_map _ _ measurable_id hγ, Measure.map_id, h1]
   rfl
 
-/-- The function for coordinate `k`, seen on the coordinates, only depends on the seed and on
-the used coordinates of earlier blocks. -/
-lemma past (k : ℕ) (s : unitInterval) (x y : Fin ((m + 1) * w) → ℝ)
-    (h : ∀ l : Fin ((m + 1) * w), l.1 < k / w * w → l.1 < w ∨ F.ψ l ≠ 0 → x l = y l) :
-    F.ψ k (F.build (s, x)) = F.ψ k (F.build (s, y)) := by
-  refine eq_of_comap (F.meas k) ?_
-  refine Prod.ext rfl ?_
-  funext j
+/-- Coordinates of later blocks do not contribute to an increment. -/
+lemma part_lower {j l : ℕ} (h : F.part j l ≠ 0) : l / w ≤ j ∧ (l < w ∨ F.ψ l ≠ 0) := by
+  obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  have hO : F.O l i ≠ 0 := fun h => hne (by rw [h, zero_smul])
+  have hL : F.L i ≠ 0 := fun h => hne (by rw [h, smul_zero])
+  rw [Finset.mem_Ico] at hi
+  have h1 : i / w = j := Nat.div_eq_of_lt_le hi.1 hi.2
+  exact ⟨h1 ▸ F.lower l i hO hL, F.used l i hO hL⟩
+
+/-- The increments of the first `t` blocks only depend on the used coordinates of these blocks. -/
+lemma build_past {t : ℕ} {s : unitInterval} {x y : Fin ((m + 1) * w) → ℝ}
+    (h : ∀ l : Fin ((m + 1) * w), l.1 < t * w → l.1 < w ∨ F.ψ l ≠ 0 → x l = y l)
+    (j : Fin (m + 1)) (hj : j.1 < t) : (F.build (s, x)).2 j = (F.build (s, y)).2 j := by
   change ∑ l : Fin ((m + 1) * w), x l • F.part j.1 l = ∑ l : Fin ((m + 1) * w), y l • F.part j.1 l
   refine Finset.sum_congr rfl fun l _ => ?_
   by_cases hp : F.part j.1 l = 0
   · rw [hp, smul_zero, smul_zero]
-  obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hp
-  have hO : F.O l i ≠ 0 := fun h => hne (by rw [h, zero_smul])
-  have hL : F.L i ≠ 0 := fun h => hne (by rw [h, smul_zero])
-  rw [Finset.mem_Ico] at hi
-  have h1 : i / w = j.1.1 := by
-    refine Nat.div_eq_of_lt_le ?_ ?_
-    · exact hi.1
-    · exact hi.2
-  have h2 := F.lower l i hO hL
-  rw [h1] at h2
-  have h3 : l.1 < k / w * w := (Nat.div_lt_iff_lt_mul F.width).1 (h2.trans_lt j.2)
-  rw [h l h3 (F.used l i hO hL)]
+  · have h1 := F.part_lower hp
+    rw [h l ((Nat.div_lt_iff_lt_mul F.width).1 (h1.1.trans_lt hj)) h1.2]
 
 /-- The coefficients of all coordinates form a frame. -/
 lemma coeff_frame (hS : Schedule (m + 1) S) :
