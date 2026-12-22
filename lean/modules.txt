@@ -130,3 +130,4 @@ Arbor.lean
 Gauge.lean
 Steady.lean
 Summit.lean
+Seedwise.lean
