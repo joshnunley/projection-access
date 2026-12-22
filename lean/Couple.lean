@@ -247,7 +247,8 @@ theorem weak_coupling {E α : Type*} [MetricSpace E] [CompleteSpace E]
   obtain ⟨γ', c1, c2, c3⟩ := complete_coupling g1 g2
   refine ⟨γ', c1, c2, ?_⟩
   have h5 : γ {p | ε ≤ dist p.1 p.2} = 0 := by
-    refine measure_mono_null (fun p hp a => ?_) g4
+    refine measure_mono_null (t := {p | ∀ a, φ a p.1 = 0 ∨ φ a p.2 = 0}) ?_ g4
+    intro p hp a
     by_contra hcon
     push Not at hcon
     have hh : ∀ x, φ a x ≠ 0 → dist x (e a : E) < ε / 2 := by
