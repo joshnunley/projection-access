@@ -34,4 +34,4 @@ For a quick inspection, [clean.log](evidence/clean.log) contains the replay, inc
 
 The [exact examples](tests/exact.py) use integers and rational numbers. They illustrate what failures the hypotheses rule out. The paper relies on no simulation or fitted constant. There are no external datasets.
 
-Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed the first version of this companion.
+Joshua Nunley directed the research. OpenAI Codex (GPT-6) developed the first version of this companion. Claude (Anthropic) formalized the matrix product results in Lean (50 of 79 modules), working from written proofs by OpenAI Codex (GPT-6), which also wrote the remaining modules.
