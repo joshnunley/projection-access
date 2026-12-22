@@ -99,3 +99,16 @@ Lottery.lean
 Fits.lean
 Chance.lean
 Strict.lean
+Axes.lean
+Nodes.lean
+Foliage.lean
+Shadow.lean
+Shade.lean
+Cuts.lean
+Energy.lean
+Raster.lean
+Thicket.lean
+Branching.lean
+Smooth.lean
+Influence.lean
+Stable.lean
