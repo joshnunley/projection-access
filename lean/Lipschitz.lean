@@ -300,12 +300,16 @@ theorem stable_attained {r : ℕ} {u : ℝ} (hu : 0 < u) {n d : ℕ → ℕ} (h 
 
 /-- **Theorem 3, samples, lower bound for noise-stable procedures.** For small fixed `p`,
 deterministic noise-stable procedures reach the score `u + (2√2/3 - η) √(p log (1/p))` with
-probability tending to one. -/
+probability tending to one. They can be run with `o(nd)` scalar linear measurements, so they are in
+both classes of the paper. -/
 theorem stable_score_lower {u : ℝ} (hu : 0 < u) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ p : ℝ in 𝓝[>] 0, ∀ {n d : ℕ → ℕ}, Growing n d u → (∀ k, 1 ≤ d k) →
       ∃ (m : ℕ) (P : ∀ k, Procedure Unit (n k) (d k) 1 1),
         Tendsto (fun ρ => limsup (fun k => defect (fun X => (P k).output m () X) ρ) atTop)
           (𝓝[<] 1) (𝓝 0) ∧
+        (∃ (q : ℕ → ℕ) (S : ∀ k, Multi.Survey Unit (n k) (d k) 1),
+          Tendsto (fun k => (q k : ℝ) / (n k * d k)) atTop (𝓝 0) ∧
+            ∀ k X, (S k).output (q k) () X = (P k).output m () X) ∧
         Tendsto (fun k => gmat (Fin (n k)) (Fin (d k))
           {X | score p ((P k).fitted m ((), X)) < u + (2 * √2 / 3 - η) * gain p}) atTop (𝓝 0) := by
   filter_upwards [outputs_lower u (half_pos hη), small_range] with p h hp n d hg hd
@@ -313,9 +317,9 @@ theorem stable_score_lower {u : ℝ} (hu : 0 < u) {η : ℝ} (hη : 0 < η) :
     (Real.log_pos ((one_lt_div hp.1).2 hp.2)))
   obtain ⟨ν, hν, h1⟩ := h
   have := outputs_prob ν hν
-  obtain ⟨m, P, -, -, -, -, -, stable, -, h2⟩ := stable_attained hu hg hd
+  obtain ⟨m, P, -, -, -, -, -, stable, survey, h2⟩ := stable_attained hu hg hd
     (subset_closureW2 outputs_prob hν) (ε := η / 2 * gain p) (by positivity)
-  refine ⟨m, P, stable, tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2
+  refine ⟨m, P, stable, survey, tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2
     (fun _ => zero_le) fun k => measure_mono fun X hX => ?_⟩
   simp only [Set.mem_ofPred_eq] at hX ⊢
   by_contra h3
