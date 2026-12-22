@@ -1,4 +1,4 @@
-Digest inventory matches evidence/sources.sha256 89
+Digest inventory matches evidence/sources.sha256 111
 Schedule passed. Singular noncommuting increments, delay, total and round controls.
 Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
 Overlap passed. 29514 signed second choices and 135 exact exponential moments.
@@ -271,6 +271,60 @@ Checking Theorems.lean
 'Access.rounds_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.products_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.products_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Score.lean
+'Access.score_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Partial.lean
+'Access.rest_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.past_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Peak.lean
+'Access.Peak.peak_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Peak.grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Peak.le_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Timing.lean
+'Access.Timing.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Timing.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hitting.lean
+'Access.Timing.hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ceiling.lean
+'Access.output_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quantile.lean
+'Access.Peak.quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.Peak.upper_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Floor.lean
+'Access.Floor.shift_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Loss.lean
+'Access.restricted_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.products_score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.products_score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Window.lean
+'Access.Exposure.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moment.lean
+'Access.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Blowup.lean
+'Access.Blow.blowup_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Joint.lean
+'Access.Exposure.joint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extreme.lean
+'Access.extreme_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Longest.lean
+'Access.extreme_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mixture.lean
+'Access.groups_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lucky.lean
+'Access.lucky' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Witness.lean
+'Access.push_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lottery.lean
+'Access.some_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fits.lean
+'Access.fits_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chance.lean
+'Access.threeNormal_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strict.lean
+'Access.explicit_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.free_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.sample_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.region_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 BEGIN ROUTES
 Access.Design.predictable reaches 54 project constants including itself
     Access.Design.predictable -> Access.Design.seed
@@ -369,11 +423,41 @@ Access.products_attained reaches 884 project constants including itself
     Access.products_attained -> Access.rounds_attained -> Access.rounds_lower -> Access.Plan.succeeds
     NO ROUTE to Access.Rotation.interpolation
     NO ROUTE to Access.products_upper
+Access.restricted_score reaches 206 project constants including itself
+    Access.restricted_score -> Access.region_upper
+    Access.restricted_score -> Access.region_upper -> Access.outputs_upper -> Access.output_score
+    Access.restricted_score -> Access.region_upper -> Access.outputs_upper -> Access.output_score -> Access.Timing.hitting
+    Access.restricted_score -> Access.region_upper -> Access.outputs_upper -> Access.output_score -> Access.Timing.early
+    Access.restricted_score -> Access.outputs_lower
+    Access.restricted_score -> Access.outputs_lower -> Access.Floor.shift_score
+    NO ROUTE to Access.extreme_upper
+    NO ROUTE to Access.explicit_fit
+Access.free_score reaches 333 project constants including itself
+    Access.free_score -> Access.free_upper
+    Access.free_score -> Access.free_upper -> Access.extreme_upper
+    Access.free_score -> Access.explicit_fit
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.miss_bound -> Access.some_success
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.miss_bound -> Access.some_success -> Access.Sparse.second
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.miss_bound -> Access.some_success -> Access.Exposure.joint_tail
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.miss_bound -> Access.fits_prob
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.miss_bound -> Access.fits_prob -> Access.Blow.blowup_mat
+    Access.free_score -> Access.explicit_fit -> Access.threeNormal_free -> Access.Exposure.window
+    Access.free_score -> Access.threeNormal_score
+    NO ROUTE to Access.region_upper
+    NO ROUTE to Access.products_confined
+Access.region_strict reaches 1473 project constants including itself
+    Access.region_strict -> Access.region_subset_free
+    Access.region_strict -> Access.region_lead
+    Access.region_strict -> Access.region_subset_free -> Access.region_fits -> Access.products_attained
+    Access.region_strict -> Access.region_lead -> Access.products_confined
+    Access.region_strict -> Access.region_upper
+    Access.region_strict -> Access.explicit_fit
+    NO ROUTE to Access.Rotation.interpolation
 Proof dependency routes passed.
 END ROUTES
-PASS 79 modules and 176 named standard-only reports.
+PASS 101 modules and 208 named standard-only reports.
 END LEAN
-PASS 79 modules and 176 named standard-only reports.
+PASS 101 modules and 208 named standard-only reports.
 Rejected forbidden dependency, renamed, missing and duplicated reports.
-Digest inventory matches evidence/sources.sha256 89
+Digest inventory matches evidence/sources.sha256 111
 Fresh Lean and exact checks passed.
