@@ -85,7 +85,7 @@ section cauchy
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-- The Cauchy–Schwarz inequality for integrals. -/
-lemma integral_abs_mul_le {f g : Ω → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+lemma integral_abs_prod_le {f g : Ω → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     ∫ x, |f x * g x| ∂μ ≤ √(∫ x, f x ^ 2 ∂μ) * √(∫ x, g x ^ 2 ∂μ) := by
   have h := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f) (g := g) Real.HolderConjugate.two_two
     (by simpa using hf) (by simpa using hg)
@@ -131,7 +131,7 @@ lemma product_clip [IsProbabilityMeasure μ] {q z : Ω → ℝ} (hq : MemLp q 2 
   simp only [Pi.add_apply]
   rw [integral_add i3 i4, integral_const_mul, integral_div]
   refine add_le_add ?_ ?_
-  · refine (integral_abs_mul_le hq hd).trans (mul_le_mul (Real.sqrt_le_sqrt hC)
+  · refine (integral_abs_prod_le hq hd).trans (mul_le_mul (Real.sqrt_le_sqrt hC)
       (Real.sqrt_le_sqrt ?_) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
     rw [← integral_sub hz.integrable_sq hcz.integrable_sq]
     exact integral_mono hd.integrable_sq (hz.integrable_sq.sub hcz.integrable_sq)
@@ -915,7 +915,7 @@ theorem cells_near_two (r : ℕ) {u : ℝ} (hu : 0 < u) {ε : ℝ} (hε : 0 < ε
           (Eventually.of_forall fun p => mul_nonneg (hδ0 k) (abs_nonneg _))).trans_eq ?_
         rw [integral_const_mul, hC1, ← hJ1 k, integral_map measurable_fst.aemeasurable (by
           rw [hJ1 k]; exact zm.norm.aestronglyMeasurable)]
-      · refine (integral_abs_mul_le (cw.restrict _) (c1.restrict _)).trans ?_
+      · refine (integral_abs_prod_le (cw.restrict _) (c1.restrict _)).trans ?_
         refine mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt ?_) (Real.sqrt_nonneg _)
         exact (setIntegral_le_integral cw.integrable_sq
           (Eventually.of_forall fun p => sq_nonneg _)).trans (hWi k i)

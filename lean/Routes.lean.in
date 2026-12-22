@@ -6,6 +6,7 @@ import Fresh
 import Second
 import Theorems
 import Strict
+import Seedwise
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the Access namespace, including opaque theorem proofs.
@@ -78,7 +79,10 @@ def tests : List (Name × List Name × List Name) :=
       [`Access.region_upper,`Access.products_confined]),
    (`Access.region_strict, [`Access.region_subset_free,`Access.region_lead,
       `Access.products_attained,`Access.products_confined,`Access.region_upper,
-      `Access.explicit_fit], [`Access.Rotation.interpolation])]
+      `Access.explicit_fit], [`Access.Rotation.interpolation]),
+   (`Access.stable_confined, [`Access.Summit.stable_core,`Access.Steady.finish,
+      `Access.cells_near_two,`Access.Grove.stable_tree,`Access.Hull.common_rotation],
+      [`Access.Rotation.interpolation,`Access.products_upper])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do
