@@ -1,6 +1,6 @@
 # Proof map
 
-Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 208 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
+Equation and section numbers refer to *Stable Gaussian projections and adaptive linear measurements*. All Lean names below have prefix `Access.`. The [replay](evidence/clean.log) reports the axioms of 306 named declarations. Its final section traces selected dependencies in the proof terms. Follow the source links for the hypotheses.
 
 ## Matrix products
 
@@ -34,6 +34,21 @@ The Lean proof exposes one direction at a time, where the paper reveals blocks a
 | Choice of the seed, and the passage from finitely many increments to rounds | [Achieve](lean/Achieve.lean), [Prepend](lean/Prepend.lean) |
 
 The row functions in Lean are bounded and continuous. The paper takes them Lipschitz in order to bound the sensitivity of the algorithm, which is not formalized. The operation count is not formalized either.
+
+## Noise-stable procedures
+
+`stable_confined` in [Seedwise](lean/Seedwise.lean) is the part of Theorem 1 about stable procedures. It is proved from the definitions, with no assumption beyond the three standard axioms. The frame may depend on all of the data and on a seed with an arbitrary law, and `stable` is condition (1) of the paper written with `defect` from [Stable](lean/Stable.lean). The dimensions satisfy $\sqrt{d/n}\to u>0$ with $d\to\infty$. The conclusion is that the $W_2$ distance from the law of the rows to `region r u` tends to zero in probability. There is no rate.
+
+| Step | Modules |
+|---|---|
+| Averaging the frame over fresh noise makes it insensitive to one of many blocks of the data | [Smooth](lean/Smooth.lean), [Influence](lean/Influence.lean) |
+| One record cell and one overlap path for all leaves of a tree (Lemma 5) | [Nodes](lean/Nodes.lean), [Axes](lean/Axes.lean), [Foliage](lean/Foliage.lean), [Shadow](lean/Shadow.lean), [Shade](lean/Shade.lean), [Cuts](lean/Cuts.lean), [Energy](lean/Energy.lean), [Raster](lean/Raster.lean), [Thicket](lean/Thicket.lean), [Branching](lean/Branching.lean), [Stable](lean/Stable.lean) |
+| Overlaps are nearly nonnegative after a small random tilt | [Gibbs](lean/Gibbs.lean), [Positive](lean/Positive.lean), [Positivity](lean/Positivity.lean), [Cone](lean/Cone.lean) |
+| The common rotation (Lemma 6) | [Hull](lean/Hull.lean), [Fields](lean/Fields.lean), [Stride](lean/Stride.lean), [Common](lean/Common.lean), [Absorb](lean/Absorb.lean), [Alignment](lean/Alignment.lean), with [Rotation](lean/Rotation.lean), [Powers](lean/Powers.lean), [Hermitian](lean/Hermitian.lean), [Tests](lean/Tests.lean) |
+| The tree, its displacement and the row law read from it (Section 7) | [Canopy](lean/Canopy.lean), [Lift](lean/Lift.lean), [Timber](lean/Timber.lean), [Arbor](lean/Arbor.lean), with [PathSum](lean/PathSum.lean), [Average](lean/Average.lean), [Node](lean/Node.lean) |
+| Conclusion, then the seed | [Gauge](lean/Gauge.lean), [Twin](lean/Twin.lean), [Steady](lean/Steady.lean), [Summit](lean/Summit.lean), [Seedwise](lean/Seedwise.lean) |
+
+Lean takes a different route from the paper in two places. For Lemma 5 it averages the frame over fresh noise and uses the Maurey and Pisier inequality, where the paper truncates a Hermite expansion and uses hypercontractivity. It also picks the coordinates of the tree at finite dimension, by an energy increment, without passing to weak limits. For Lemma 6 it moves the Gaussian field in many small steps over a finite net of states, where the paper uses a continuous interpolation, and it derives the positivity of overlaps directly from Gaussian integration by parts.
 
 ## Sparse extremes
 
@@ -83,9 +98,9 @@ In [Transcript.lean](lean/Transcript.lean), fix a unit vector $x$. The Lean vari
 
 The modules listed under confinement prove the probabilistic part of this section for products. The reduction from scalar measurements by Zhang and Sun's Theorem 10 is written.
 
-For the common rotation, [Powers](lean/Powers.lean) detects nonreal values by a negative real part of some positive power. [Hermitian](lean/Hermitian.lean) applies this to $(x+iy)^*B(x+iy)$, deriving symmetry, positivity and the upper bound $B\preceq K$ from all tests and the two Grams. [Tests](lean/Tests.lean) extracts a finite family with a strictly positive margin for each test on its open set. The input is any compact set of compatible cross Grams disjoint from the desired interval. The paper gives compactness via the two-state block Gram and normalizes the detecting tests. The scalar tilt theorem, its application to tensor powers and the tilt cost are written.
+For the common rotation, [Powers](lean/Powers.lean) detects nonreal values by a negative real part of some positive power. [Hermitian](lean/Hermitian.lean) applies this to $(x+iy)^*B(x+iy)$, deriving symmetry, positivity and the upper bound $B\preceq K$ from all tests and the two Grams. [Tests](lean/Tests.lean) extracts a finite family with a strictly positive margin for each test on its open set. The input is any compact set of compatible cross Grams disjoint from the desired interval. The paper gives compactness via the two-state block Gram and normalizes the detecting tests. Lean obtains the positivity of overlaps in its own way, in the modules listed under noise-stable procedures.
 
-[Rotation](lean/Rotation.lean) works pointwise with isometries $U$ satisfying $UU^\top A=A$ and the analogous second draw. It proves equality of the two gradient Grams expressed by $V=A-UD$, $W=-U^\top V$. For a corrected cross Gram in $[0,K]$ it proves the nonnegative sign of the symmetrized pairing. The regularity and polar formulas, Hessian bound, replacement error, Gaussian interpolation, smoothing and limit operations remain written. In particular the sign and the finite exceptional-set tests are separate implications.
+[Rotation](lean/Rotation.lean) works pointwise with isometries $U$ satisfying $UU^\top A=A$ and the analogous second draw. It proves equality of the two gradient Grams expressed by $V=A-UD$, $W=-U^\top V$. For a corrected cross Gram in $[0,K]$ it proves the nonnegative sign of the symmetrized pairing. The paper's polar formulas and continuous interpolation are not formalized. The small-step proof of Lemma 6 replaces them.
 
 ## Tree
 
@@ -95,7 +110,7 @@ For [TreeFrame.lean](lean/TreeFrame.lean), use the map $-H^\top/(u\sqrt n)$, the
 
 For [Tree.Draw](lean/Branch.lean) include a uniform row and a uniform parent node at the given depth in the sample space. The array lists the next increments at its children. Conditional on either choice of indices the joint law is the same product law, so the mixed array still has independent entries. The past record can depend on this whole array. The integral identity is the law of the past paired with a uniform child chosen after the array is drawn. [Child](lean/Child.lean) bounds the discrepancy for bounded product tests by a variance calculation. [Fresh](lean/Fresh.lean) first takes weak limits at fixed branching factor and then along branching factors tending to infinity. It proves the specified marginal law and independence from the recorded past. No prelimit independence of the past from all children is required.
 
-The stable branching event in Lemma 5, lifting to exact Grams, existence of the common map and tree increments, subsequence selection, second-moment and predictability transfers and slack removal are written.
+[TreeFrame](lean/TreeFrame.lean), [Child](lean/Child.lean), [Branch](lean/Branch.lean) and [Fresh](lean/Fresh.lean) follow the paper's wording of this section. `stable_confined` does not use them and builds a finite tree directly.
 
 ## Signed sparse search
 
@@ -107,4 +122,4 @@ Fix the first signed support $S$ of size $k>0$ in $U$ of size $n$. Set $q=k/n$, 
 
 ## Further boundaries
 
-The reduction from scalar to matrix measurements in §4.3, the Lipschitz bound and operation count in §3, the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.
+The reduction from scalar to matrix measurements in §4.3, the Lipschitz bound and operation count in §3 (and with them the attainment by a stable procedure), the continuous schedule and separation argument in §8, and the cited unrestricted comparison remain written. This project imports no declarations from the previous unrestricted projection companion. It proves no statement about the earlier pressure formula.
