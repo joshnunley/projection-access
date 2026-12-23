@@ -9,6 +9,7 @@ import Strict
 import Seedwise
 import Sampling
 import Lipschitz
+import OneSchedule
 import Lean
 /-! Supplementary dependency diagnostic. Traverse references in declaration
 bodies inside the Access namespace, including opaque theorem proofs.
@@ -17,8 +18,8 @@ open Lean
 namespace Routes
 
 def localName (n : Name) : Bool :=
-  (`Access).isPrefixOf n || (`Multi).isPrefixOf n || (`Simulate).isPrefixOf n ||
-    (n.toString.startsWith "_private." && n.toString.contains "Access.")
+  (`Access).isPrefixOf n || (`Multi).isPrefixOf n || (`Simulate).isPrefixOf n || (`Band).isPrefixOf n ||
+    (n.toString.startsWith "_private." && (n.toString.contains "Access." || n.toString.contains "Band."))
 
 partial def routes (env : Environment) (root : Name) :
     Std.HashMap Name (List Name) := Id.run do
@@ -90,7 +91,12 @@ def tests : List (Name × List Name × List Name) :=
       [`Access.Rotation.interpolation,`Access.Summit.stable_core]),
    (`Access.stable_attained, [`Access.Near.finish_lip,`Access.Near.dirs_lip,
       `Access.Near.plan_run,`Access.Near.big_event,`Access.plan_exists],
-      [`Access.products_upper,`Access.Summit.stable_core])]
+      [`Access.products_upper,`Access.Summit.stable_core]),
+   (`Band.pricedRegion_eq, [`Band.region_of_prices,`Band.region_prices,`Band.pathMotion_exists,
+      `Band.near_of_rows,`Access.limit_loose],
+      [`Access.products_upper,`Access.Summit.stable_core]),
+   (`Band.one_sequence, [`Band.region_costs,`Band.region_schedule,`Band.rows_limit],
+      [`Access.Summit.stable_core])]
 
 set_option maxHeartbeats 2000000 in
 run_cmd do
