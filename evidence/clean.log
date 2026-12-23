@@ -1,4 +1,4 @@
-Digest inventory matches evidence/sources.sha256 169
+Digest inventory matches evidence/sources.sha256 189
 Schedule passed. Singular noncommuting increments, delay, total and round controls.
 Tree passed. 256 assignments, omitted suffix rejected and skew cross Gram detected.
 Overlap passed. 29514 signed second choices and 135 exact exponential moments.
@@ -517,6 +517,53 @@ Checking Lipschitz.lean
 'Access.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.stable_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Access.stable_score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoarseView.lean
+'Band.resid_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoarseRows.lean
+'Band.Times.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Isogauss.lean
+'Band.exists_isogauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.exists_brownian' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StieltjesSum.lean
+'Band.stieltjes_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatrixPrice.lean
+'Band.MatrixPath.integral_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatrixParts.lean
+'Band.PathSchedule.budget_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathMotion.lean
+'Band.PathMotion.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathWalk.lean
+'Band.PathMotion.sample_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathRows.lean
+'Band.PathMotion.rows_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathRealize.lean
+'Band.PathMotion.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowLimits.lean
+'Band.near_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathLimit.lean
+'Band.rows_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathJoin.lean
+'Band.join_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathVectors.lean
+'Band.path_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathExists.lean
+'Band.pathMotion_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathForward.lean
+'Band.region_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.region_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.region_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathSplit.lean
+'Band.rows_or_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathRamp.lean
+'Band.climbPrice_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PathConverse.lean
+'Band.rows_of_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.region_of_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneSchedule.lean
+'Band.reach_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.pricedRegion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.one_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.one_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
 BEGIN ROUTES
 Access.Design.predictable reaches 54 project constants including itself
     Access.Design.predictable -> Access.Design.seed
@@ -668,11 +715,24 @@ Access.stable_attained reaches 1049 project constants including itself
     Access.stable_attained -> Access.plan_exists
     NO ROUTE to Access.products_upper
     NO ROUTE to Access.Summit.stable_core
+Band.pricedRegion_eq reaches 511 project constants including itself
+    Band.pricedRegion_eq -> Band.region_of_prices
+    Band.pricedRegion_eq -> Band.region_prices
+    Band.pricedRegion_eq -> Band.pathMotion_exists
+    Band.pricedRegion_eq -> Band.region_of_prices -> Band.near_of_rows
+    Band.pricedRegion_eq -> Band.region_of_prices -> Band.near_of_rows -> Access.limit_loose
+    NO ROUTE to Access.products_upper
+    NO ROUTE to Access.Summit.stable_core
+Band.one_sequence reaches 376 project constants including itself
+    Band.one_sequence -> Band.region_costs
+    Band.one_sequence -> Band.region_costs -> Band.region_schedule
+    Band.one_sequence -> Band.region_costs -> Band.region_schedule -> Band.rows_limit
+    NO ROUTE to Access.Summit.stable_core
 Proof dependency routes passed.
 END ROUTES
-PASS 159 modules and 342 named standard-only reports.
+PASS 179 modules and 369 named standard-only reports.
 END LEAN
-PASS 159 modules and 342 named standard-only reports.
+PASS 179 modules and 369 named standard-only reports.
 Rejected forbidden dependency, renamed, missing and duplicated reports.
-Digest inventory matches evidence/sources.sha256 169
+Digest inventory matches evidence/sources.sha256 189
 Fresh Lean and exact checks passed.
